@@ -595,6 +595,608 @@
     </div>
   </section>
 
+  <!-- Live demo: Edit Your Prices — a practice lodge visitors can poke (plain JavaScript, nothing saved) -->
+  <section class="eyp-demo" id="live-demo" aria-label="Live demo: change a practice lodge website by asking">
+    <style>
+/* ---- Edit Your Prices demo (scoped under .eyp-demo) ---- */
+.eyp-demo { display: block; }
+.eyp-demo {
+        --bg: #ffffff;
+        --ink: #101014;
+        --panel: #ffffff;
+        --panel-2: #f4f2ec;
+        --pink: #ff2e88;
+        --teal: #00b39a;
+        --orange: #ff7a1a;
+        --green: #37c978;
+        --yellow: #ffd21f;
+        --shadow: 8px 8px 0 var(--ink);
+        --shadow-sm: 4px 4px 0 var(--ink);
+        --chat-user: #101014;
+        --chat-user-ink: #ffffff;
+        --chat-bot: #eefaf6;
+        --line: #101014;
+      }
+@media (prefers-color-scheme: dark) {
+  .eyp-demo {
+          --bg: #101014;
+          --ink: #f5f3ec;
+          --panel: #17171c;
+          --panel-2: #1e1e24;
+          --shadow: 8px 8px 0 #000000;
+          --shadow-sm: 4px 4px 0 #000000;
+          --chat-user: #ff2e88;
+          --chat-user-ink: #ffffff;
+          --chat-bot: #1d2b28;
+          --line: #f5f3ec;
+        }
+}
+.eyp-demo, .eyp-demo *, .eyp-demo *::before, .eyp-demo *::after { box-sizing: border-box; }
+.eyp-demo {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.45;
+      }
+.eyp-demo .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 48px; }
+.eyp-demo header { max-width: 760px; margin-bottom: 30px; }
+.eyp-demo h1 {
+        font-family: "Archivo Black", "Archivo", system-ui, sans-serif;
+        font-size: clamp(2.3rem, 6.5vw, 4rem);
+        line-height: 1.16;
+        margin: 0 0 14px;
+        letter-spacing: -0.01em;
+      }
+.eyp-demo h1 .hl-pink { background: var(--pink); color: #fff; padding: 0 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.eyp-demo h1 .hl-teal { background: var(--teal); color: #fff; padding: 0 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.eyp-demo .lede { font-size: clamp(1.02rem, 2.4vw, 1.2rem); font-weight: 500; margin: 0; max-width: 760px; }
+.eyp-demo .lede strong { font-weight: 800; }
+.eyp-demo .demo-note {
+        display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+        border: 3px solid var(--line); background: var(--panel-2);
+        box-shadow: var(--shadow-sm); padding: 14px 16px; margin-bottom: 30px;
+      }
+.eyp-demo .demo-note-badge {
+        background: var(--orange); color: #101014; border: 2.5px solid var(--line);
+        font-weight: 900; font-size: 0.78rem; padding: 5px 10px; white-space: nowrap;
+      }
+.eyp-demo .demo-note p { margin: 0; flex: 1; min-width: 240px; font-size: 0.95rem; font-weight: 500; }
+.eyp-demo .demo-note p strong { font-weight: 800; }
+.eyp-demo .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: start; }
+.eyp-demo .layout > section { min-width: 0; }
+@media (max-width: 880px) {
+  .eyp-demo .layout { grid-template-columns: minmax(0, 1fr); }
+}
+.eyp-demo .col-label {
+        font-weight: 900; font-size: 0.95rem; margin: 0 0 10px;
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+.eyp-demo .col-label .tag {
+        background: var(--yellow); color: #101014; border: 2px solid var(--line);
+        font-size: 0.72rem; font-weight: 900; padding: 2px 8px;
+      }
+.eyp-demo .col-label .tag-big {
+        background: var(--pink); color: #fff; border: 3px solid var(--line);
+        font-size: 1rem; font-weight: 900; padding: 7px 13px;
+        box-shadow: var(--shadow-sm); letter-spacing: 0.01em;
+      }
+.eyp-demo .browser {
+        border: 3px solid var(--line);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+.eyp-demo .browser-bar {
+        display: flex; align-items: center; gap: 10px;
+        border-bottom: 3px solid var(--line);
+        padding: 10px 14px; background: var(--panel-2);
+      }
+.eyp-demo .dots { display: flex; gap: 6px; flex: none; }
+.eyp-demo .dots span { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); display: block; }
+.eyp-demo .dots span:nth-child(1) { background: var(--pink); }
+.eyp-demo .dots span:nth-child(2) { background: var(--yellow); }
+.eyp-demo .dots span:nth-child(3) { background: var(--green); }
+.eyp-demo .url {
+        flex: 1; min-width: 0; background: var(--panel); border: 2px solid var(--line);
+        font-size: 0.85rem; font-weight: 700; padding: 5px 10px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+.eyp-demo .live-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 900; flex: none; }
+.eyp-demo .live-dot::before {
+        content: ""; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--green); border: 2px solid var(--line);
+        animation: eyp-pulse 1.6s ease-in-out infinite;
+      }
+@keyframes eyp-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.eyp-demo .hero { position: relative; border-bottom: 3px solid var(--line); }
+.eyp-demo .hero img { display: block; width: 100%; height: 210px; object-fit: cover; object-position: center 62%; }
+.eyp-demo .hero-name {
+        position: absolute; left: 14px; bottom: 12px;
+        background: var(--ink); color: var(--bg);
+        font-family: "Archivo Black", "Archivo", sans-serif;
+        font-size: clamp(1.25rem, 3.4vw, 1.7rem); line-height: 1.05;
+        padding: 8px 12px;
+      }
+.eyp-demo .hero-sub {
+        position: absolute; right: 14px; bottom: 12px;
+        background: var(--yellow); color: #101014; border: 2px solid var(--line);
+        font-size: 0.78rem; font-weight: 900; padding: 4px 9px;
+      }
+@media (max-width: 560px) {
+  .eyp-demo .hero-sub { left: 14px; right: auto; bottom: 58px; }
+}
+.eyp-demo .site-body { padding: 18px 18px 8px; }
+.eyp-demo .site-nav { font-size: 0.82rem; font-weight: 800; margin: 0 0 14px; word-spacing: 2px; }
+.eyp-demo .site-nav span { opacity: 0.55; font-weight: 500; }
+.eyp-demo .price-section { font-family: "Archivo Black", "Archivo", sans-serif; font-size: 1.05rem; margin: 16px 0 6px; }
+.eyp-demo .price-section:first-of-type { margin-top: 2px; }
+.eyp-demo .price-row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+        padding: 10px 8px; border-bottom: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+        border-radius: 4px;
+      }
+.eyp-demo .price-row:last-child { border-bottom: none; }
+.eyp-demo .item-name { font-weight: 800; font-size: 1rem; }
+.eyp-demo .item-desc { font-size: 0.84rem; opacity: 0.68; font-weight: 500; }
+.eyp-demo .item-badge {
+        display: inline-block; background: var(--pink); color: #fff;
+        font-size: 0.66rem; font-weight: 900; padding: 2px 7px; margin-left: 8px;
+        vertical-align: 2px; white-space: nowrap;
+      }
+.eyp-demo .price-cell { text-align: right; flex: none; }
+.eyp-demo .price-now { font-family: "Archivo Black", "Archivo", sans-serif; font-size: 1.3rem; white-space: nowrap; }
+.eyp-demo .price-per { font-size: 0.8rem; font-weight: 700; opacity: 0.65; }
+.eyp-demo .price-was { display: block; font-size: 0.8rem; font-weight: 700; opacity: 0.55; text-decoration: line-through; }
+.eyp-demo .site-foot { padding: 12px 18px 16px; font-size: 0.82rem; font-weight: 600; opacity: 0.7; }
+@keyframes eyp-flash-row {
+        0% { background: var(--yellow); }
+        100% { background: transparent; }
+      }
+@keyframes eyp-flash-price {
+        0% { background: var(--pink); color: #fff; transform: scale(1.18); }
+        100% { background: transparent; transform: scale(1); }
+      }
+.eyp-demo .price-row.flash { animation: eyp-flash-row 1.4s ease-out; }
+.eyp-demo .price-now.flash { animation: eyp-flash-price 1.4s ease-out; display: inline-block; padding: 0 6px; }
+.eyp-demo .chat {
+        border: 3px solid var(--line);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+.eyp-demo .chat-head {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        padding: 13px 16px; border-bottom: 3px solid var(--line); background: var(--teal); color: #fff;
+      }
+.eyp-demo .avatar {
+        width: 44px; height: 44px; flex: none; border-radius: 50%;
+        background: #fff; border: 2.5px solid #101014;
+        display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+      }
+.eyp-demo .chat-head .who { flex: 1; min-width: 0; }
+.eyp-demo .chat-head .who b { display: block; font-size: 1.02rem; font-weight: 900; }
+.eyp-demo .chat-head .who span { font-size: 0.8rem; font-weight: 600; opacity: 0.92; }
+.eyp-demo .chat-tools { display: flex; gap: 8px; flex: none; }
+.eyp-demo .tool-btn {
+        border: 2.5px solid #101014; background: #fff; color: #101014;
+        font-family: inherit; font-weight: 800; font-size: 0.8rem;
+        padding: 6px 12px; cursor: pointer; box-shadow: 3px 3px 0 #101014;
+      }
+.eyp-demo .tool-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #101014; }
+.eyp-demo .tool-btn:disabled { opacity: 0.45; cursor: default; box-shadow: 3px 3px 0 #101014; transform: none; }
+.eyp-demo .chat-log {
+        padding: 16px; display: flex; flex-direction: column; gap: 10px;
+        height: 342px; overflow-y: auto; overscroll-behavior: contain;
+        background: var(--panel);
+      }
+.eyp-demo .msg { max-width: 86%; padding: 10px 13px; font-size: 0.95rem; font-weight: 500; border: 2.5px solid var(--line); overflow-wrap: break-word; }
+.eyp-demo .msg.bot { background: var(--chat-bot); align-self: flex-start; border-radius: 14px 14px 14px 3px; box-shadow: var(--shadow-sm); }
+.eyp-demo .msg.user { background: var(--chat-user); color: var(--chat-user-ink); align-self: flex-end; border-radius: 14px 14px 3px 14px; }
+.eyp-demo .msg.typing { display: inline-flex; gap: 5px; align-items: center; padding: 13px 16px; }
+.eyp-demo .msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); opacity: 0.5; animation: eyp-blink 1s infinite; }
+.eyp-demo .msg.typing i:nth-child(2) { animation-delay: 0.18s; }
+.eyp-demo .msg.typing i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes eyp-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+.eyp-demo .chips { padding: 12px 16px 4px; border-top: 2.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+.eyp-demo .chips p { margin: 0 0 9px; font-size: 0.78rem; font-weight: 900; }
+.eyp-demo .chip-row { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; }
+.eyp-demo .chip {
+        border: 2.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        font-family: inherit; font-weight: 700; font-size: 0.85rem;
+        padding: 8px 13px; border-radius: 999px; cursor: pointer; min-height: 2.5rem;
+      }
+.eyp-demo .chip:hover { background: var(--yellow); color: #101014; }
+.eyp-demo .chip:active { transform: translateY(1px); }
+.eyp-demo .chat-form { display: flex; gap: 9px; padding: 12px 16px 16px; align-items: stretch; }
+.eyp-demo .blocked-bar {
+        flex: 1 1 auto; min-width: 0;
+        display: flex; align-items: center;
+        font-family: inherit; font-size: 1rem; line-height: 1.35;
+        border: 2.5px solid var(--line); border-radius: 3px;
+        background: repeating-linear-gradient(-45deg, var(--panel-2) 0 14px, color-mix(in srgb, var(--ink) 14%, var(--panel-2)) 14px 28px);
+        color: var(--ink);
+        padding: 10px 13px;
+        font-weight: 700; font-style: italic;
+        cursor: not-allowed; user-select: none; -webkit-user-select: none;
+        white-space: normal; overflow: visible; overflow-wrap: break-word; word-break: normal;
+        text-overflow: clip;
+      }
+@media (max-width: 480px) {
+  .eyp-demo .blocked-bar { font-size: 0.95rem; padding: 10px 11px; }
+  .eyp-demo .chat-form { gap: 8px; padding: 12px 12px 14px; }
+  .eyp-demo .chat-form .send-btn { padding: 10px 14px; flex: none; align-self: stretch; }
+}
+.eyp-demo .send-btn {
+        border: 2.5px solid var(--line); background: var(--pink); color: #fff;
+        font-family: inherit; font-weight: 900; font-size: 0.95rem;
+        padding: 10px 20px; cursor: pointer; box-shadow: var(--shadow-sm); border-radius: 3px;
+      }
+.eyp-demo .send-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+.eyp-demo .send-btn:disabled {
+        background: var(--panel-2); color: var(--ink); opacity: 0.55;
+        cursor: not-allowed; box-shadow: none;
+      }
+.eyp-demo .send-btn:disabled:active { transform: none; }
+.eyp-demo footer { margin-top: 34px; max-width: 680px; font-size: 0.95rem; font-weight: 500; }
+.eyp-demo footer strong { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  .eyp-demo .price-row.flash, .eyp-demo .price-now.flash, .eyp-demo .live-dot::before, .eyp-demo .msg.typing i { animation: none; }
+}
+    </style>
+<div class="wrap">
+      <header>
+        <h1>Say it. <span class="hl-pink">It&rsquo;s</span> <span class="hl-teal">changed.</span></h1>
+      </header>
+
+      <div class="demo-note" role="note">
+        <span class="demo-note-badge">PLAIN JAVASCRIPT ONLY</span>
+        <p>As a business owner for over 2 decades I understand first hand that when you are running a business changes come up quickly and you need to be able to pivot fast. That&rsquo;s why we are agent first. What follows is a very primitive example of what you will be able to do with your website, and it runs on <strong>plain JavaScript only</strong>: no AI agent behind it, nothing saved. Play around and see just how easy it is to make changes on the fly. With your agent first website you will be able to make larger adjustments with just as much ease, because your real site has an actual agent behind it, and it can do <strong>so much more</strong> than this.</p>
+      </div>
+
+      <div class="layout">
+        <!-- Fake lodge site -->
+        <section aria-label="Demo lodge website">
+          <p class="col-label">The website <span class="tag tag-big">PRACTICE LODGE &mdash; POKE IT, YOU CAN&rsquo;T BREAK IT</span></p>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="url">lakesidelodge.ca</div>
+              <div class="live-dot">LIVE</div>
+            </div>
+            <div class="hero">
+              <img src="images/lakeside-lodge-hero.webp" alt="Illustration of a wooden lodge on a lake at sunset, with a dock and a red canoe" />
+              <div class="hero-name">Lakeside Lodge</div>
+              <div class="hero-sub">&#9733; 4.9 &middot; Kootenay Lake</div>
+            </div>
+            <div class="site-body">
+              <p class="site-nav">Rooms <span>&middot;</span> Good stuff <span>&middot;</span> Find us</p>
+              <div id="eyp-price-list"></div>
+            </div>
+            <p class="site-foot">Two-night minimum on long weekends. The sauna is worth it, trust us.</p>
+          </div>
+        </section>
+
+        <!-- Chat -->
+        <section aria-label="Assistant chat demo">
+          <p class="col-label">Your assistant</p>
+          <div class="chat">
+            <div class="chat-head">
+              <div class="avatar" aria-hidden="true">&#129434;</div>
+              <div class="who">
+                <b>Lodge Assistant (Demo)</b>
+                <span>Just JavaScript pretending &mdash; your real site gets an actual agent</span>
+              </div>
+              <div class="chat-tools">
+                <button type="button" class="tool-btn" id="eyp-undo-btn" disabled>Undo</button>
+                <button type="button" class="tool-btn" id="eyp-reset-btn">Start over</button>
+              </div>
+            </div>
+            <div class="chat-log" id="eyp-chat-log" aria-live="polite"></div>
+            <div class="chips">
+              <p>NOT SURE WHAT TO SAY? TAP ONE:</p>
+              <div class="chip-row" id="eyp-chip-row">
+                <button type="button" class="chip">Make the Lakeside Room $189</button>
+                <button type="button" class="chip">Weekend special: 20% off the Forest Cabin</button>
+                <button type="button" class="chip">Raise all prices by $10</button>
+                <button type="button" class="chip">Add a hot tub soak for $40</button>
+                <button type="button" class="chip">Remove the canoe rental</button>
+              </div>
+            </div>
+            <div class="chat-form">
+              <div class="blocked-bar" role="note" aria-label="Typing is turned off in this demo. In your live site you will be able to ask whatever you want here.">in your live site you will be able to ask whatever you want here!</div>
+              <button type="button" class="send-btn" disabled aria-disabled="true">Send</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+    <script>
+(function () {
+        "use strict";
+
+        var DEFAULTS = [
+          { id: "lakeside", section: "rooms", name: "Lakeside Room", desc: "Sleeps 2 · lake view · soaker tub", price: 165, per: "/night", was: null, badge: null, keys: ["lakeside", "lake room", "lake side"] },
+          { id: "cabin", section: "rooms", name: "Forest Cabin", desc: "Sleeps 4 · wood stove · private deck", price: 210, per: "/night", was: null, badge: null, keys: ["cabin", "forest"] },
+          { id: "suite", section: "rooms", name: "Family Suite", desc: "Sleeps 6 · two bedrooms · full kitchen", price: 285, per: "/night", was: null, badge: null, keys: ["suite", "family"] },
+          { id: "breakfast", section: "extras", name: "Breakfast Basket", desc: "Dropped at your door at 8am", price: 24, per: "", was: null, badge: null, keys: ["breakfast", "basket"] },
+          { id: "sauna", section: "extras", name: "Sauna Session", desc: "One hour · barrel sauna by the water", price: 30, per: "", was: null, badge: null, keys: ["sauna"] },
+          { id: "canoe", section: "extras", name: "Canoe Rental", desc: "Full day · paddles and lifejackets included", price: 45, per: "/day", was: null, badge: null, keys: ["canoe"] }
+        ];
+
+        var items = [];
+        var history = [];
+        var idCounter = 100;
+
+        var listEl = document.getElementById("eyp-price-list");
+        var logEl = document.getElementById("eyp-chat-log");
+        var undoBtn = document.getElementById("eyp-undo-btn");
+        var resetBtn = document.getElementById("eyp-reset-btn");
+        var chipRow = document.getElementById("eyp-chip-row");
+
+        function clone(o) { return JSON.parse(JSON.stringify(o)); }
+        function fmt(n) {
+          var s = (Math.round(n * 100) / 100).toLocaleString("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+          return "$" + s;
+        }
+        function priceText(item) { return fmt(item.price) + (item.per ? " " + item.per : ""); }
+
+        function render(flashIds) {
+          var html = "";
+          var sections = [ ["rooms", "Rooms & cabins"], ["extras", "The good stuff"] ];
+          sections.forEach(function (sec) {
+            var rows = items.filter(function (i) { return i.section === sec[0]; });
+            if (!rows.length) return;
+            html += '<h3 class="price-section">' + sec[1] + "</h3>";
+            rows.forEach(function (item) {
+              var flash = flashIds && flashIds.indexOf(item.id) !== -1;
+              html += '<div class="price-row' + (flash ? " flash" : "") + '">'
+                + '<div><span class="item-name">' + escapeHtml(item.name) + "</span>"
+                + (item.badge ? '<span class="item-badge">' + escapeHtml(item.badge) + "</span>" : "")
+                + '<div class="item-desc">' + escapeHtml(item.desc) + "</div></div>"
+                + '<div class="price-cell">'
+                + (item.was !== null ? '<span class="price-was">' + fmt(item.was) + "</span>" : "")
+                + '<span class="price-now' + (flash ? " flash" : "") + '">' + fmt(item.price) + "</span>"
+                + (item.per ? ' <span class="price-per">' + item.per + "</span>" : "")
+                + "</div></div>";
+            });
+          });
+          listEl.innerHTML = html;
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+
+        function addMsg(text, who) {
+          var div = document.createElement("div");
+          div.className = "msg " + who;
+          div.textContent = text;
+          logEl.appendChild(div);
+          logEl.scrollTop = logEl.scrollHeight;
+          return div;
+        }
+
+        function botSay(text) {
+          var typing = document.createElement("div");
+          typing.className = "msg bot typing";
+          typing.innerHTML = "<i></i><i></i><i></i>";
+          logEl.appendChild(typing);
+          logEl.scrollTop = logEl.scrollHeight;
+          setTimeout(function () {
+            typing.remove();
+            addMsg(text, "bot");
+          }, 480);
+        }
+
+        function snapshot() {
+          history.push(clone(items));
+          if (history.length > 30) history.shift();
+          undoBtn.disabled = false;
+        }
+
+        function findItem(text) {
+          var best = null, bestLen = 0;
+          items.forEach(function (item) {
+            var names = [item.name.toLowerCase()].concat(item.keys);
+            names.forEach(function (n) {
+              if (text.indexOf(n) !== -1 && n.length > bestLen) { best = item; bestLen = n.length; }
+            });
+            item.name.toLowerCase().split(/\s+/).forEach(function (w) {
+              if (w.length >= 4 && text.indexOf(w) !== -1 && w.length > bestLen) { best = item; bestLen = w.length; }
+            });
+          });
+          return best;
+        }
+
+        function titleCase(s) {
+          return s.replace(/\b\w/g, function (c) { return c.toUpperCase(); }).trim();
+        }
+
+        function handle(rawText) {
+          var text = " " + rawText.toLowerCase().replace(/\s+/g, " ").trim() + " ";
+          var changed = [];
+
+          /* --- reset --- */
+          if (/\b(start over|reset|undo everything|put it all back)\b/.test(text)) {
+            items = clone(DEFAULTS);
+            history = [];
+            undoBtn.disabled = true;
+            render(items.map(function (i) { return i.id; }));
+            return "Fresh start — every price is back to where the lodge started. Tell me what you'd like to change whenever you're ready.";
+          }
+
+          /* --- rename: "rename the forest cabin to cedar cabin" --- */
+          var ren = text.match(/\brename\b(.+?)\bto\b(.+)/);
+          if (ren) {
+            var target = findItem(ren[1]);
+            if (!target) return "I couldn't find that one on the site. Which did you mean — " + itemNames() + "?";
+            var newName = titleCase(ren[2].replace(/[^a-z0-9 '&-]/gi, "").replace(/^\s*the\s+/i, "").trim());
+            if (!newName) return "Rename it to what? Give me the new name and I'll swap it in.";
+            snapshot();
+            var oldName = target.name;
+            target.name = newName;
+            target.keys = [newName.toLowerCase()];
+            render([target.id]);
+            return "Done — " + oldName + " is now the " + newName + " on the site.";
+          }
+
+          /* --- remove: "remove the canoe rental" --- */
+          if (/\b(remove|delete|drop|take off|get rid of|scrap)\b/.test(text)) {
+            var victim = findItem(text);
+            if (!victim) return "Happy to take something off the site — which one? Right now there's " + itemNames() + ".";
+            snapshot();
+            items = items.filter(function (i) { return i.id !== victim.id; });
+            render([]);
+            return "Done. " + victim.name + " is off the site. You can say \"undo\" if you change your mind.";
+          }
+
+          /* --- add: "add a hot tub soak for $40" --- */
+          if (/^\s*(please\s+)?(add|new)\b/.test(text.trim()) || /\badd\b/.test(text)) {
+            var moneyM = text.match(/\$\s*(\d+(?:\.\d{1,2})?)/) || text.match(/\bfor\s+(\d+(?:\.\d{1,2})?)\b/) || text.match(/\b(\d+(?:\.\d{1,2})?)\s*(dollars|bucks)\b/);
+            if (!moneyM) return "I can add that — what should it cost? Try \"add a hot tub soak for $40\".";
+            var price = parseFloat(moneyM[1]);
+            var namePart = text
+              .replace(/\$\s*\d+(?:\.\d{1,2})?/, " ")
+              .replace(/\bfor\s+\d+(?:\.\d{1,2})?\b/, " ")
+              .replace(/\b\d+(?:\.\d{1,2})?\s*(dollars|bucks)\b/, " ")
+              .replace(/\b(please|add|a|an|the|new|for|at)\b/g, " ")
+              .replace(/[^a-z0-9 '&-]/gi, " ")
+              .replace(/\s+/g, " ").trim();
+            if (!namePart) return "Add what, exactly? Something like \"add a hot tub soak for $40\" works great.";
+            snapshot();
+            var isRoom = /\b(room|cabin|suite|bungalow|tent|site)\b/.test(namePart);
+            var newItem = {
+              id: "custom" + (++idCounter),
+              section: isRoom ? "rooms" : "extras",
+              name: titleCase(namePart),
+              desc: "Just added by you, just now",
+              price: price,
+              per: isRoom ? "/night" : "",
+              was: null, badge: "NEW",
+              keys: [namePart]
+            };
+            items.push(newItem);
+            render([newItem.id]);
+            return "Added! " + newItem.name + " is live on the site at " + priceText(newItem) + ".";
+          }
+
+          /* --- percent: "20% off the cabin", "raise everything by 10%" --- */
+          var pctM = text.match(/(\d+(?:\.\d+)?)\s*%/);
+          var pct = pctM ? parseFloat(pctM[1]) : null;
+          var wantsAll = /\b(all|everything|every|whole site|across the board)\b/.test(text);
+          var item = findItem(text);
+          var downWords = /\b(lower|drop|decrease|reduce|cheaper|off|discount|sale|deal|special)\b/.test(text);
+          var upWords = /\b(raise|increase|up|more|higher)\b/.test(text);
+
+          if (pct !== null && (downWords || upWords)) {
+            var targets = wantsAll ? items.slice() : (item ? [item] : null);
+            if (!targets) return "I can do " + pct + "% — but on what? Name a room or extra, or say \"everything\".";
+            snapshot();
+            var dir = downWords ? -1 : 1;
+            targets.forEach(function (t) {
+              if (dir < 0 && t.was === null) t.was = t.price;
+              if (dir > 0) t.was = null;
+              t.price = Math.max(1, Math.round(t.price * (1 + dir * pct / 100)));
+              if (dir < 0) t.badge = /\bweekend\b/.test(text) ? "WEEKEND SPECIAL" : ("SAVE " + pct + "%");
+              changed.push(t.id);
+            });
+            render(changed);
+            if (wantsAll) return "Done — every price on the site just went " + (dir < 0 ? "down " : "up ") + pct + "%.";
+            return "Done — " + targets[0].name + " is " + pct + "% " + (dir < 0 ? "off, now " : "more, now ") + priceText(targets[0]) + ".";
+          }
+
+          /* --- bulk dollar change: "raise all prices by $10" --- */
+          var bulkMoney = text.match(/\$\s*(\d+(?:\.\d{1,2})?)/) || text.match(/\bby\s+(\d+(?:\.\d{1,2})?)\b/);
+          if (wantsAll && bulkMoney && (upWords || downWords)) {
+            var amt = parseFloat(bulkMoney[1]);
+            var d = downWords ? -1 : 1;
+            snapshot();
+            items.forEach(function (t) {
+              t.price = Math.max(1, Math.round((t.price + d * amt) * 100) / 100);
+              t.was = null;
+              changed.push(t.id);
+            });
+            render(changed);
+            return "Done — every price " + (d > 0 ? "went up by " : "came down by ") + fmt(amt) + ".";
+          }
+
+          /* --- set one price: "make the lakeside room $189" --- */
+          if (item) {
+            var setMoney = text.match(/\$\s*(\d+(?:\.\d{1,2})?)/) || text.match(/\bto\s+(\d+(?:\.\d{1,2})?)\b/) || text.match(/\b(?:be|is|at)\s+(\d+(?:\.\d{1,2})?)\b/) || text.match(/\b(\d+(?:\.\d{1,2})?)\s*(?:dollars|bucks)\b/) || text.match(/\s(\d+(?:\.\d{1,2})?)\s*$/);
+            if (setMoney) {
+              var newPrice = parseFloat(setMoney[1]);
+              if (newPrice === item.price) return item.name + " is already " + priceText(item) + " — no change needed.";
+              snapshot();
+              var old = item.price;
+              item.price = newPrice;
+              item.was = null;
+              if (item.badge && item.badge.indexOf("SAVE") === 0) item.badge = null;
+              if (item.badge === "WEEKEND SPECIAL") item.badge = null;
+              render([item.id]);
+              return "Done — " + item.name + " went from " + fmt(old) + " to " + priceText(item) + ". It's live on the site.";
+            }
+            return "Sure — what should " + item.name + " cost? It's " + priceText(item) + " right now.";
+          }
+
+          /* --- greetings / small talk --- */
+          if (/\b(hi|hello|hey|morning|afternoon)\b/.test(text) && text.trim().length < 30) {
+            return "Hey! I look after the Lakeside Lodge prices. Tell me one to change — \"make the suite $260\" works, or tap an idea below.";
+          }
+          if (/\b(thank|thanks|great|perfect|nice|awesome)\b/.test(text)) {
+            return "You're welcome — happy to help. What else would you like to change?";
+          }
+          if (/\b(what|show|list|current|prices)\b/.test(text)) {
+            return "Right now the site says: " + items.map(function (i) { return i.name + " " + priceText(i); }).join(", ") + ". Want any of those different?";
+          }
+
+          return "Sorry, I didn't quite catch that one — I'm a simple demo assistant. You could try \"make the cabin $225\", \"20% off the suite\", \"add a firewood bundle for $15\", or \"remove the sauna session\".";
+        }
+
+        function itemNames() {
+          return items.map(function (i) { return i.name; }).join(", ");
+        }
+
+        function send(text) {
+          var clean = text.trim();
+          if (!clean) return;
+          addMsg(clean, "user");
+          if (/^\s*undo\s*$/i.test(clean)) {
+            if (!history.length) { botSay("Nothing to undo — we haven't changed anything yet."); return; }
+            items = history.pop();
+            undoBtn.disabled = history.length === 0;
+            render([]);
+            botSay("Undone. Prices are back to how they were a moment ago.");
+            return;
+          }
+          botSay(handle(clean));
+        }
+
+        chipRow.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip");
+          if (btn) send(btn.textContent);
+        });
+
+        undoBtn.addEventListener("click", function () { send("undo"); });
+
+        resetBtn.addEventListener("click", function () {
+          addMsg("Start over", "user");
+          items = clone(DEFAULTS);
+          history = [];
+          undoBtn.disabled = true;
+          render(items.map(function (i) { return i.id; }));
+          botSay("Fresh start — every price is back to where the lodge started. Tell me what you'd like to change whenever you're ready.");
+        });
+
+        items = clone(DEFAULTS);
+        render([]);
+        addMsg("Morning! I look after the Lakeside Lodge website — the prices, specifically. Want one changed? Just tell me, like \"make the cabin $225\". Or tap an idea below and watch the site.", "bot");
+      })();
+    </script>
+  </section>
+
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="wrap">
