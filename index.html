@@ -57,8 +57,9 @@
   nav.main{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
   .burger{ display:none; font-size:22px; line-height:1; font-weight:900; background:#fff; color:inherit; border:3px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; box-shadow:3px 3px 0 var(--line); }
   .topbar{ transition:box-shadow .18s ease; }
-  .topbar.scrolled{ box-shadow:0 4px 0 rgba(0,0,0,.12); }
-  .topbar-inner > a:first-child{ padding:8px 10px 8px 2px; }
+  .topbar.scrolled{ box-shadow:0 4px 0 rgba(0,0,0,.18); background:#fff; }
+  .topbar-inner > a:first-child{ padding:8px 12px; }
+  html, body{ overflow-x:clip; }
   nav.main a{
     font-weight:800; font-size:14px; text-decoration:none;
     padding:10px 12px; min-height:40px; display:inline-flex; align-items:center;
@@ -556,53 +557,6 @@
   </section>
 
   <!-- Pricing -->
-  <section id="pricing">
-    <div class="wrap">
-      <div class="emoji-divider" aria-hidden="true">💲</div>
-      <div class="section-head">
-        <span class="section-label label-pink">Pricing</span>
-        <h2>Founding prices, in plain numbers</h2>
-        <p>Every business is different, so the final number depends on the size of the setup. These are the shapes it comes in.</p>
-      </div>
-      <div class="pricing-grid">
-        <article class="price-card">
-          <div class="price-head"><h3>Assistant setup</h3><span class="founding">Founding price <em>• First 3 clients</em></span></div>
-          <div class="price">From $750 CAD<small>One time setup</small></div>
-          <div class="price-body"><ul>
-            <li>Your own assistant, taught your business</li>
-            <li>Connected to your email, calendar and forms where it makes sense</li>
-            <li>One working workflow, practiced with you on real work</li>
-            <li>Clear agent limits set together, in writing</li>
-          </ul></div>
-          <div class="price-foot"><a class="btn btn-teal" href="#contact" style="width:100%;">Start with setup</a></div>
-        </article>
-        <article class="price-card featured">
-          <div class="price-head"><h3>Assistant plus website</h3><span class="founding">Founding price <em>• First 3 clients</em></span></div>
-          <div class="price">From $2,950 CAD<small>The full build</small></div>
-          <div class="price-body"><ul>
-            <li>Everything in Assistant setup</li>
-            <li>A website your assistant can read, use and update</li>
-            <li>Services and prices structured so your assistant can quote from them</li>
-            <li>Enquiries that flow to your assistant, not a dead inbox</li>
-          </ul></div>
-          <div class="price-foot"><a class="btn btn-pink" href="#contact" style="width:100%;">Get the full build</a></div>
-        </article>
-        <article class="price-card">
-          <div class="price-head"><h3>Tune ups</h3><span class="founding">Monthly <em>• Cancel any time</em></span></div>
-          <div class="price">$200 CAD<small>Per month</small></div>
-          <div class="price-body"><ul>
-            <li>A monthly check in on what is working</li>
-            <li>Teach your assistant new jobs as your business changes</li>
-            <li>Fix what is not working, in plain words</li>
-            <li>No lock in. Cancel any time</li>
-          </ul></div>
-          <div class="price-foot"><a class="btn" href="#contact" style="width:100%;">Ask about tune ups</a></div>
-        </article>
-      </div>
-      <p class="pricing-note">Straight answers, in writing, before any work starts. Founding prices are for the first 3 clients while I build proof and testimonials. Prices go up after that.</p>
-    </div>
-  </section>
-
   <!-- Live demo: Edit Your Prices ~ a practice lodge visitors can poke (plain JavaScript, nothing saved) -->
   <section class="eyp-demo" id="live-demo" aria-label="Live demo: change a practice lodge website by asking">
     <style>
@@ -1205,6 +1159,53 @@
     </script>
   </section>
 
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="emoji-divider" aria-hidden="true">💲</div>
+      <div class="section-head">
+        <span class="section-label label-pink">Pricing</span>
+        <h2>Founding prices, in plain numbers</h2>
+        <p>Every business is different, so the final number depends on the size of the setup. These are the shapes it comes in.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-head"><h3>Assistant setup</h3><span class="founding">Founding price <em>• First 3 clients</em></span></div>
+          <div class="price">From $750 CAD<small>One time setup</small></div>
+          <div class="price-body"><ul>
+            <li>Your own assistant, taught your business</li>
+            <li>Connected to your email, calendar and forms where it makes sense</li>
+            <li>One working workflow, practiced with you on real work</li>
+            <li>Clear agent limits set together, in writing</li>
+          </ul></div>
+          <div class="price-foot"><a class="btn btn-teal" href="#contact" style="width:100%;">Start with setup</a></div>
+        </article>
+        <article class="price-card featured">
+          <div class="price-head"><h3>Assistant plus website</h3><span class="founding">Founding price <em>• First 3 clients</em></span></div>
+          <div class="price">From $2,950 CAD<small>The full build</small></div>
+          <div class="price-body"><ul>
+            <li>Everything in Assistant setup</li>
+            <li>A website your assistant can read, use and update</li>
+            <li>Services and prices structured so your assistant can quote from them</li>
+            <li>Enquiries that flow to your assistant, not a dead inbox</li>
+          </ul></div>
+          <div class="price-foot"><a class="btn btn-pink" href="#contact" style="width:100%;">Get the full build</a></div>
+        </article>
+        <article class="price-card">
+          <div class="price-head"><h3>Tune ups</h3><span class="founding">Monthly <em>• Cancel any time</em></span></div>
+          <div class="price">$200 CAD<small>Per month</small></div>
+          <div class="price-body"><ul>
+            <li>A monthly check in on what is working</li>
+            <li>Teach your assistant new jobs as your business changes</li>
+            <li>Fix what is not working, in plain words</li>
+            <li>No lock in. Cancel any time</li>
+          </ul></div>
+          <div class="price-foot"><a class="btn" href="#contact" style="width:100%;">Ask about tune ups</a></div>
+        </article>
+      </div>
+      <p class="pricing-note">Straight answers, in writing, before any work starts. Founding prices are for the first 3 clients while I build proof and testimonials. Prices go up after that.</p>
+    </div>
+  </section>
 
   <!-- FAQ -->
   <section class="faq" id="faq">
