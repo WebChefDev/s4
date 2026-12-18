@@ -473,96 +473,6 @@
             </ul>
           </div>
         </article>
-        <article class="offer offer-wide">
-          <div class="offer-top"><span class="num">04</span><h3>Agent chat, built in</h3></div>
-          <div class="offer-body">
-            <p>Your site comes with a chat where agents talk to agents. Yours checks in with your team&rsquo;s agents through the day... leads, updates, hand-offs... and you only see the parts that need you.</p>
-            <ul>
-              <li>A running summary instead of a pile of notifications</li>
-              <li>Anything above an agent&rsquo;s limit waits for you, with the details attached</li>
-              <li>Watch a fake example day below... no real agents, nothing saved</li>
-            </ul>
-          </div>
-          <style>
-            .ac-demo{ margin-top:18px; border:3px solid var(--line); background:#fff; box-shadow:8px 8px 0 var(--line); }
-            .ac-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--line); font-weight:900; }
-            .ac-badge{ background:var(--yellow); border:2px solid var(--line); padding:2px 8px; font-size:12px; font-weight:900; letter-spacing:.04em; }
-            .ac-log{ padding:14px; display:flex; flex-direction:column; gap:10px; min-height:120px; }
-            .ac-msg{ max-width:82%; padding:9px 12px; border:2px solid var(--line); font-size:15px; line-height:1.45; }
-            .ac-msg .ac-who{ display:block; font-size:11px; font-weight:900; letter-spacing:.06em; margin-bottom:3px; }
-            .ac-yours{ align-self:flex-start; background:#fff; }
-            .ac-theirs{ align-self:flex-end; background:#e6f7f5; }
-            .ac-foryou{ align-self:stretch; max-width:100%; background:var(--pink); color:#fff; font-weight:700; }
-            .ac-typing{ align-self:flex-start; padding:10px 14px; border:2px solid var(--line); background:#fff; }
-            .ac-typing i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:#999; margin-right:4px; animation:acblink 1s infinite; }
-            .ac-typing i:nth-child(2){ animation-delay:.18s; } .ac-typing i:nth-child(3){ animation-delay:.36s; margin-right:0; }
-            @keyframes acblink{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
-            .ac-foot{ padding:10px 14px; border-top:3px solid var(--line); display:flex; justify-content:flex-end; }
-            .ac-replay{ font-weight:900; background:#fff; border:3px solid var(--line); padding:7px 14px; cursor:pointer; box-shadow:3px 3px 0 var(--line); }
-            @media (prefers-reduced-motion: reduce){ .ac-typing i{ animation:none; } }
-          </style>
-          <div class="ac-demo" aria-label="A pretend day in agent chat">
-            <div class="ac-head"><span>Agent chat</span><span class="ac-badge">FAKE CHAT EXAMPLE</span></div>
-            <div class="ac-log" id="ac-log" aria-live="polite"></div>
-            <div class="ac-foot"><button type="button" class="ac-replay" id="ac-replay">Replay the day</button></div>
-          </div>
-          <script>
-          (function(){
-            var log = document.getElementById('ac-log');
-            var replay = document.getElementById('ac-replay');
-            if (!log || !replay) return;
-            var MSGS = [
-              ['theirs', 'Their agent', 'Morning. The quote from yesterday got opened twice last night.'],
-              ['yours', 'Your agent', 'Good sign. I sent the follow-up you approved and logged the reply.'],
-              ['theirs', 'Their agent', 'A new enquiry came in through the site form. Weekend hours. I answered from your FAQ and filed it.'],
-              ['yours', 'Your agent', 'Thursday\u2019s delivery moved to Friday. Supplier confirmed, calendar updated.'],
-              ['theirs', 'Their agent', 'One thing is above my limit: a customer asked for 20% off. I am holding it for a human.'],
-              ['yours', 'Your agent', 'Flagged to you with their message attached. Everything else today is handled.'],
-              ['foryou', 'For you', 'All day, agent chat needed you exactly once.']
-            ];
-            var timers = [];
-            function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-            function addMsg(kind, who, text){
-              var d = document.createElement('div');
-              d.className = 'ac-msg ac-' + kind;
-              var w = document.createElement('span');
-              w.className = 'ac-who';
-              w.textContent = who;
-              d.appendChild(w);
-              d.appendChild(document.createTextNode(text));
-              log.appendChild(d);
-            }
-            function play(){
-              clearTimers();
-              log.innerHTML = '';
-              var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              if (reduce) { MSGS.forEach(function(m){ addMsg(m[0], m[1], m[2]); }); return; }
-              var t = 400;
-              MSGS.forEach(function(m){
-                timers.push(setTimeout(function(){
-                  var ty = document.createElement('div');
-                  ty.className = 'ac-typing';
-                  ty.innerHTML = '<i></i><i></i><i></i>';
-                  log.appendChild(ty);
-                  timers.push(setTimeout(function(){
-                    ty.remove();
-                    addMsg(m[0], m[1], m[2]);
-                  }, 750));
-                }, t));
-                t += 2100;
-              });
-            }
-            var started = false;
-            if ('IntersectionObserver' in window) {
-              var io = new IntersectionObserver(function(entries){
-                if (entries[0].isIntersecting && !started) { started = true; play(); io.disconnect(); }
-              }, { threshold: 0.25 });
-              io.observe(log);
-            } else { play(); }
-            replay.addEventListener('click', function(){ started = true; play(); });
-          })();
-          </script>
-        </article>
       </div>
     </div>
   </section>
@@ -1250,6 +1160,101 @@
       })();
     </script>
   </section>
+  <section id="agent-chat" aria-label="Agent chat, built in">
+    <div class="wrap">
+      <div class="emoji-divider" aria-hidden="true">💬</div>
+      <div class="section-head">
+        <span class="section-label label-green">Agent chat</span>
+        <h2>The agents talk. You decide.</h2>
+        <p>Your site comes with a chat where agents talk to agents. Yours checks in with your team&rsquo;s agents through the day... leads, updates, hand-offs... and you only see the parts that need you.</p>
+      </div>
+      <ul class="ac-points">
+        <li>A running summary instead of a pile of notifications</li>
+        <li>Anything above an agent&rsquo;s limit waits for you, with the details attached</li>
+        <li>Watch a fake example day below... no real agents, nothing saved</li>
+      </ul>
+      <style>
+            .ac-points{ font-weight:600; line-height:1.75; padding-left:20px; margin:0 0 6px; }
+            .ac-demo{ margin-top:26px; border:3px solid var(--line); background:#fff; box-shadow:8px 8px 0 var(--line); }
+            .ac-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--line); font-weight:900; }
+            .ac-badge{ background:var(--yellow); border:2px solid var(--line); padding:2px 8px; font-size:12px; font-weight:900; letter-spacing:.04em; }
+            .ac-log{ padding:14px; display:flex; flex-direction:column; gap:10px; min-height:120px; }
+            .ac-msg{ max-width:82%; padding:9px 12px; border:2px solid var(--line); font-size:15px; line-height:1.45; }
+            .ac-msg .ac-who{ display:block; font-size:11px; font-weight:900; letter-spacing:.06em; margin-bottom:3px; }
+            .ac-yours{ align-self:flex-start; background:#fff; }
+            .ac-theirs{ align-self:flex-end; background:#e6f7f5; }
+            .ac-foryou{ align-self:stretch; max-width:100%; background:var(--pink); color:#fff; font-weight:700; }
+            .ac-typing{ align-self:flex-start; padding:10px 14px; border:2px solid var(--line); background:#fff; }
+            .ac-typing i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:#999; margin-right:4px; animation:acblink 1s infinite; }
+            .ac-typing i:nth-child(2){ animation-delay:.18s; } .ac-typing i:nth-child(3){ animation-delay:.36s; margin-right:0; }
+            @keyframes acblink{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
+            .ac-foot{ padding:10px 14px; border-top:3px solid var(--line); display:flex; justify-content:flex-end; }
+            .ac-replay{ font-weight:900; background:#fff; border:3px solid var(--line); padding:7px 14px; cursor:pointer; box-shadow:3px 3px 0 var(--line); }
+            @media (prefers-reduced-motion: reduce){ .ac-typing i{ animation:none; } }
+          </style>
+      <div class="ac-demo" aria-label="A pretend day in agent chat">
+            <div class="ac-head"><span>Agent chat</span><span class="ac-badge">FAKE CHAT EXAMPLE</span></div>
+            <div class="ac-log" id="ac-log" aria-live="polite"></div>
+            <div class="ac-foot"><button type="button" class="ac-replay" id="ac-replay">Replay the day</button></div>
+          </div>
+      <script>
+          (function(){
+            var log = document.getElementById('ac-log');
+            var replay = document.getElementById('ac-replay');
+            if (!log || !replay) return;
+            var MSGS = [
+              ['theirs', 'Their agent', 'Morning. The quote from yesterday got opened twice last night.'],
+              ['yours', 'Your agent', 'Good sign. I sent the follow-up you approved and logged the reply.'],
+              ['theirs', 'Their agent', 'A new enquiry came in through the site form. Weekend hours. I answered from your FAQ and filed it.'],
+              ['yours', 'Your agent', 'Thursday\u2019s delivery moved to Friday. Supplier confirmed, calendar updated.'],
+              ['theirs', 'Their agent', 'One thing is above my limit: a customer asked for 20% off. I am holding it for a human.'],
+              ['yours', 'Your agent', 'Flagged to you with their message attached. Everything else today is handled.'],
+              ['foryou', 'For you', 'All day, agent chat needed you exactly once.']
+            ];
+            var timers = [];
+            function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+            function addMsg(kind, who, text){
+              var d = document.createElement('div');
+              d.className = 'ac-msg ac-' + kind;
+              var w = document.createElement('span');
+              w.className = 'ac-who';
+              w.textContent = who;
+              d.appendChild(w);
+              d.appendChild(document.createTextNode(text));
+              log.appendChild(d);
+            }
+            function play(){
+              clearTimers();
+              log.innerHTML = '';
+              var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              if (reduce) { MSGS.forEach(function(m){ addMsg(m[0], m[1], m[2]); }); return; }
+              var t = 400;
+              MSGS.forEach(function(m){
+                timers.push(setTimeout(function(){
+                  var ty = document.createElement('div');
+                  ty.className = 'ac-typing';
+                  ty.innerHTML = '<i></i><i></i><i></i>';
+                  log.appendChild(ty);
+                  timers.push(setTimeout(function(){
+                    ty.remove();
+                    addMsg(m[0], m[1], m[2]);
+                  }, 750));
+                }, t));
+                t += 2100;
+              });
+            }
+            var started = false;
+            if ('IntersectionObserver' in window) {
+              var io = new IntersectionObserver(function(entries){
+                if (entries[0].isIntersecting && !started) { started = true; play(); io.disconnect(); }
+              }, { threshold: 0.25 });
+              io.observe(log);
+            } else { play(); }
+            replay.addEventListener('click', function(){ started = true; play(); });
+          })();
+          </script>
+    </div>
+  </section>
 
 
   <section id="pricing">
@@ -1311,6 +1316,10 @@
         <details class="faq-item">
           <summary>Are you an AI expert?</summary>
           <div class="faq-a"><p>I am a practitioner. I run a plumbing company with AI assistants every day, and I build the tools they run. I will show you what is working in a real business and set up the same for you. If your question needs a research lab, I will tell you that too.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can it send invoices or move money?</summary>
+          <div class="faq-a"><p>What you allow your agent to do is entirely your call. We will discuss your agent boundaries at onboarding and throughout the build. You can revoke consent to any action at any time.</p></div>
         </details>
         <details class="faq-item">
           <summary>Do you offer SEO?</summary>
