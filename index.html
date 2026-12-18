@@ -706,7 +706,7 @@
             <label for="website">Website (leave blank)</label>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
-          <label for="skill" id="skillLabel">What is 8 + 8? Number only, please. Real agents welcome... this is only for the spam kind.</label>
+          <label for="skill" id="skillLabel">What is 8 + 8? Number only, please. Real agents welcome, this is only for the spam kind.</label>
           <input type="text" id="skill" name="skill" required pattern="[0-9]+" autocomplete="off" inputmode="numeric">
           <button type="submit" class="btn btn-pink" style="width:100%; margin-top:20px;">Send Message</button>
           <div class="form-status" id="successMessage" role="status">Thanks for reaching out! Your message has been sent successfully. Pepper will sort it, draft the reply, and I will approve it before it comes back to you... same day.</div>
@@ -745,7 +745,7 @@
     if (op === "+") { answer = num1 + num2; q = num1 + " + " + num2; }
     else if (op === "-") { if (num1 < num2) { var t = num1; num1 = num2; num2 = t; } answer = num1 - num2; q = num1 + " - " + num2; }
     else { answer = num1 * num2; q = num1 + " \u00D7 " + num2; }
-    document.getElementById("skillLabel").textContent = "What is " + q + "? Number only, please. Real agents welcome... this is only for the spam kind.";
+    document.getElementById("skillLabel").textContent = "What is " + q + "? Number only, please. Real agents welcome, this is only for the spam kind.";
     correctSkillAnswer = answer;
   });
   document.getElementById("contactForm").addEventListener("submit", function (event) {
