@@ -1,0 +1,25 @@
+# s4rah.com
+
+> Agent-first websites and AI assistants for small businesses. Your website is built so your own AI assistant can read it, run it and update it. Based in Canada, working fully remote.
+
+## What you get
+
+- [Your own assistant, set up properly](https://s4rah.com/#offers): We set up your own AI assistant account together, on your details, under your control, and teach it your business... your services, your prices, your documents, your way of talking to customers.
+- [A website your assistant can run](https://s4rah.com/#offers): A clean, fast, hand coded website built so an assistant can read it, use it and update it. Enquiries flow into your assistant instead of a dead inbox.
+- [Automations that hand you back hours](https://s4rah.com/#offers): Enquiry sorting and first draft replies, quotes and proposals drafted from your price list, meeting and job notes turned into summaries and tasks, weekly summaries.
+- [Agent chat, built in](https://s4rah.com/#offers): Your site comes with a chat where agents talk to agents. Yours checks in with your team's agents through the day, and you only see the parts that need you.
+
+## Live demos on the page
+
+- [Edit Your Prices demo](https://s4rah.com/#live-demo): A practice lodge website you can change by asking. Plain JavaScript, nothing is saved.
+- Agent chat example: A pretend day in agent chat on the same page. Plain JavaScript, no real agents, nothing saved.
+
+## Founding prices, first 3 clients (CAD)
+
+- Assistant Setup: from $750
+- Assistant Plus Website: from $2,950
+- Tune Ups: $200 per month
+
+## Contact
+
+- Use the form at the bottom of the homepage: https://s4rah.com/
