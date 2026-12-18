@@ -55,6 +55,10 @@
   }
   .preview-tag span{ color:var(--yellow); }
   nav.main{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+  .burger{ display:none; font-size:22px; line-height:1; font-weight:900; background:#fff; color:inherit; border:3px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; box-shadow:3px 3px 0 var(--line); }
+  .topbar{ transition:box-shadow .18s ease; }
+  .topbar.scrolled{ box-shadow:0 4px 0 rgba(0,0,0,.12); }
+  .topbar-inner > a:first-child{ padding:8px 10px 8px 2px; }
   nav.main a{
     font-weight:800; font-size:14px; text-decoration:none;
     padding:10px 12px; min-height:40px; display:inline-flex; align-items:center;
@@ -294,8 +298,11 @@
     .emoji-divider{ padding:28px 0 30px 32px; margin-bottom:10px; line-height:1.15; }
     .section-head{ margin-top:2px; }
     nav.main a{ padding:8px 8px; font-size:13px; }
-    .topbar-inner{ align-items:flex-start; flex-direction:column; }
-    nav.main{ justify-content:flex-start; }
+    .topbar-inner{ align-items:center; flex-direction:row; flex-wrap:wrap; }
+    .burger{ display:block; }
+    nav.main{ display:none; flex-basis:100%; flex-direction:column; align-items:stretch; gap:6px; padding:8px 0 6px; }
+    nav.main.open{ display:flex; }
+    nav.main a{ text-align:left; }
   }
 </style>
 </head>
@@ -304,6 +311,7 @@
 <div class="topbar" id="top">
   <div class="wrap topbar-inner">
     <a href="#top" style="font-weight:900; letter-spacing:.06em; color:inherit; text-decoration:none;">s4rah.com</a>
+    <button class="burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     <nav class="main" aria-label="Page sections">
       <a href="#offers">What you get</a>
       <a href="#proof">Proof</a>
@@ -595,7 +603,7 @@
     </div>
   </section>
 
-  <!-- Live demo: Edit Your Prices — a practice lodge visitors can poke (plain JavaScript, nothing saved) -->
+  <!-- Live demo: Edit Your Prices ~ a practice lodge visitors can poke (plain JavaScript, nothing saved) -->
   <section class="eyp-demo" id="live-demo" aria-label="Live demo: change a practice lodge website by asking">
     <style>
 /* ---- Edit Your Prices demo (scoped under .eyp-demo) ---- */
@@ -856,7 +864,7 @@
       <div class="layout">
         <!-- Fake lodge site -->
         <section aria-label="Demo lodge website">
-          <p class="col-label">The website <span class="tag tag-big">PRACTICE LODGE &mdash; POKE IT, YOU CAN&rsquo;T BREAK IT</span></p>
+          <p class="col-label">The website <span class="tag tag-big">PRACTICE LODGE ~ POKE IT, YOU CAN&rsquo;T BREAK IT</span></p>
           <div class="browser">
             <div class="browser-bar">
               <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -884,7 +892,7 @@
               <div class="avatar" aria-hidden="true">&#129434;</div>
               <div class="who">
                 <b>Lodge Assistant (Demo)</b>
-                <span>Just JavaScript pretending &mdash; your real site gets an actual agent</span>
+                <span>Just JavaScript pretending ~ your real site gets an actual agent</span>
               </div>
               <div class="chat-tools">
                 <button type="button" class="tool-btn" id="eyp-undo-btn" disabled>Undo</button>
@@ -1025,14 +1033,14 @@
             history = [];
             undoBtn.disabled = true;
             render(items.map(function (i) { return i.id; }));
-            return "Fresh start — every price is back to where the lodge started. Tell me what you'd like to change whenever you're ready.";
+            return "Fresh start ~ every price is back to where the lodge started. Tell me what you'd like to change whenever you're ready.";
           }
 
           /* --- rename: "rename the forest cabin to cedar cabin" --- */
           var ren = text.match(/\brename\b(.+?)\bto\b(.+)/);
           if (ren) {
             var target = findItem(ren[1]);
-            if (!target) return "I couldn't find that one on the site. Which did you mean — " + itemNames() + "?";
+            if (!target) return "I couldn't find that one on the site. Which did you mean ~ " + itemNames() + "?";
             var newName = titleCase(ren[2].replace(/[^a-z0-9 '&-]/gi, "").replace(/^\s*the\s+/i, "").trim());
             if (!newName) return "Rename it to what? Give me the new name and I'll swap it in.";
             snapshot();
@@ -1040,13 +1048,13 @@
             target.name = newName;
             target.keys = [newName.toLowerCase()];
             render([target.id]);
-            return "Done — " + oldName + " is now the " + newName + " on the site.";
+            return "Done ~ " + oldName + " is now the " + newName + " on the site.";
           }
 
           /* --- remove: "remove the canoe rental" --- */
           if (/\b(remove|delete|drop|take off|get rid of|scrap)\b/.test(text)) {
             var victim = findItem(text);
-            if (!victim) return "Happy to take something off the site — which one? Right now there's " + itemNames() + ".";
+            if (!victim) return "Happy to take something off the site ~ which one? Right now there's " + itemNames() + ".";
             snapshot();
             items = items.filter(function (i) { return i.id !== victim.id; });
             render([]);
@@ -1056,7 +1064,7 @@
           /* --- add: "add a hot tub soak for $40" --- */
           if (/^\s*(please\s+)?(add|new)\b/.test(text.trim()) || /\badd\b/.test(text)) {
             var moneyM = text.match(/\$\s*(\d+(?:\.\d{1,2})?)/) || text.match(/\bfor\s+(\d+(?:\.\d{1,2})?)\b/) || text.match(/\b(\d+(?:\.\d{1,2})?)\s*(dollars|bucks)\b/);
-            if (!moneyM) return "I can add that — what should it cost? Try \"add a hot tub soak for $40\".";
+            if (!moneyM) return "I can add that ~ what should it cost? Try \"add a hot tub soak for $40\".";
             var price = parseFloat(moneyM[1]);
             var namePart = text
               .replace(/\$\s*\d+(?:\.\d{1,2})?/, " ")
@@ -1093,7 +1101,7 @@
 
           if (pct !== null && (downWords || upWords)) {
             var targets = wantsAll ? items.slice() : (item ? [item] : null);
-            if (!targets) return "I can do " + pct + "% — but on what? Name a room or extra, or say \"everything\".";
+            if (!targets) return "I can do " + pct + "% ~ but on what? Name a room or extra, or say \"everything\".";
             snapshot();
             var dir = downWords ? -1 : 1;
             targets.forEach(function (t) {
@@ -1104,8 +1112,8 @@
               changed.push(t.id);
             });
             render(changed);
-            if (wantsAll) return "Done — every price on the site just went " + (dir < 0 ? "down " : "up ") + pct + "%.";
-            return "Done — " + targets[0].name + " is " + pct + "% " + (dir < 0 ? "off, now " : "more, now ") + priceText(targets[0]) + ".";
+            if (wantsAll) return "Done ~ every price on the site just went " + (dir < 0 ? "down " : "up ") + pct + "%.";
+            return "Done ~ " + targets[0].name + " is " + pct + "% " + (dir < 0 ? "off, now " : "more, now ") + priceText(targets[0]) + ".";
           }
 
           /* --- bulk dollar change: "raise all prices by $10" --- */
@@ -1120,7 +1128,7 @@
               changed.push(t.id);
             });
             render(changed);
-            return "Done — every price " + (d > 0 ? "went up by " : "came down by ") + fmt(amt) + ".";
+            return "Done ~ every price " + (d > 0 ? "went up by " : "came down by ") + fmt(amt) + ".";
           }
 
           /* --- set one price: "make the lakeside room $189" --- */
@@ -1128,7 +1136,7 @@
             var setMoney = text.match(/\$\s*(\d+(?:\.\d{1,2})?)/) || text.match(/\bto\s+(\d+(?:\.\d{1,2})?)\b/) || text.match(/\b(?:be|is|at)\s+(\d+(?:\.\d{1,2})?)\b/) || text.match(/\b(\d+(?:\.\d{1,2})?)\s*(?:dollars|bucks)\b/) || text.match(/\s(\d+(?:\.\d{1,2})?)\s*$/);
             if (setMoney) {
               var newPrice = parseFloat(setMoney[1]);
-              if (newPrice === item.price) return item.name + " is already " + priceText(item) + " — no change needed.";
+              if (newPrice === item.price) return item.name + " is already " + priceText(item) + " ~ no change needed.";
               snapshot();
               var old = item.price;
               item.price = newPrice;
@@ -1136,23 +1144,23 @@
               if (item.badge && item.badge.indexOf("SAVE") === 0) item.badge = null;
               if (item.badge === "WEEKEND SPECIAL") item.badge = null;
               render([item.id]);
-              return "Done — " + item.name + " went from " + fmt(old) + " to " + priceText(item) + ". It's live on the site.";
+              return "Done ~ " + item.name + " went from " + fmt(old) + " to " + priceText(item) + ". It's live on the site.";
             }
-            return "Sure — what should " + item.name + " cost? It's " + priceText(item) + " right now.";
+            return "Sure ~ what should " + item.name + " cost? It's " + priceText(item) + " right now.";
           }
 
           /* --- greetings / small talk --- */
           if (/\b(hi|hello|hey|morning|afternoon)\b/.test(text) && text.trim().length < 30) {
-            return "Hey! I look after the Lakeside Lodge prices. Tell me one to change — \"make the suite $260\" works, or tap an idea below.";
+            return "Hey! I look after the Lakeside Lodge prices. Tell me one to change ~ \"make the suite $260\" works, or tap an idea below.";
           }
           if (/\b(thank|thanks|great|perfect|nice|awesome)\b/.test(text)) {
-            return "You're welcome — happy to help. What else would you like to change?";
+            return "You're welcome ~ happy to help. What else would you like to change?";
           }
           if (/\b(what|show|list|current|prices)\b/.test(text)) {
             return "Right now the site says: " + items.map(function (i) { return i.name + " " + priceText(i); }).join(", ") + ". Want any of those different?";
           }
 
-          return "Sorry, I didn't quite catch that one — I'm a simple demo assistant. You could try \"make the cabin $225\", \"20% off the suite\", \"add a firewood bundle for $15\", or \"remove the sauna session\".";
+          return "Sorry, I didn't quite catch that one ~ I'm a simple demo assistant. You could try \"make the cabin $225\", \"20% off the suite\", \"add a firewood bundle for $15\", or \"remove the sauna session\".";
         }
 
         function itemNames() {
@@ -1164,7 +1172,7 @@
           if (!clean) return;
           addMsg(clean, "user");
           if (/^\s*undo\s*$/i.test(clean)) {
-            if (!history.length) { botSay("Nothing to undo — we haven't changed anything yet."); return; }
+            if (!history.length) { botSay("Nothing to undo ~ we haven't changed anything yet."); return; }
             items = history.pop();
             undoBtn.disabled = history.length === 0;
             render([]);
@@ -1187,12 +1195,12 @@
           history = [];
           undoBtn.disabled = true;
           render(items.map(function (i) { return i.id; }));
-          botSay("Fresh start — every price is back to where the lodge started. Tell me what you'd like to change whenever you're ready.");
+          botSay("Fresh start ~ every price is back to where the lodge started. Tell me what you'd like to change whenever you're ready.");
         });
 
         items = clone(DEFAULTS);
         render([]);
-        addMsg("Morning! I look after the Lakeside Lodge website — the prices, specifically. Want one changed? Just tell me, like \"make the cabin $225\". Or tap an idea below and watch the site.", "bot");
+        addMsg("Morning! I look after the Lakeside Lodge website ~ the prices, specifically. Want one changed? Just tell me, like \"make the cabin $225\". Or tap an idea below and watch the site.", "bot");
       })();
     </script>
   </section>
@@ -1389,6 +1397,27 @@
       })
       .finally(function () { submitButton.disabled = false; submitButton.textContent = "Send Message"; });
   });
+</script>
+<script>
+(function(){
+  var burger = document.getElementById('nav-burger');
+  var nav = document.querySelector('nav.main');
+  if (burger && nav) {
+    burger.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.closest('a')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+    });
+  }
+  var bar = document.querySelector('.topbar');
+  if (bar) {
+    var onScroll = function(){ bar.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+  }
+})();
 </script>
 </body>
 </html>
