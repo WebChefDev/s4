@@ -8,8 +8,8 @@
   ],
   "tools": [
     {
-      "name": "get_founding_prices",
-      "description": "Get the current founding prices at s4rah.com (first 3 clients, in CAD)."
+      "name": "get_prices",
+      "description": "Get the current prices at s4rah.com (CAD)."
     },
     {
       "name": "get_services",

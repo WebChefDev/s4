@@ -9,11 +9,11 @@
 - **Automations that hand you back hours.** Enquiry sorting and first draft replies, quotes and proposals drafted from your price list, meeting and job notes turned into summaries and tasks, weekly summaries.
 - **Agent chat, built in.** Your site comes with a chat where agents talk to agents. Yours checks in with your team's agents through the day, and you only see the parts that need you.
 
-## Founding prices, first 3 clients (CAD)
+## Pricing (CAD)
 
-- Assistant Setup: from $750
-- Assistant Plus Website: from $2,950
-- Tune Ups: $200 per month
+- Setup: $300 one time
+- Subscription: $29 per month
+- The first 10 subscribers lock the $29 monthly rate in for good
 
 ## Questions people ask
 

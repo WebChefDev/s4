@@ -14,11 +14,11 @@
 - [Edit Your Prices demo](https://s4rah.com/#live-demo): A practice lodge website you can change by asking. Plain JavaScript, nothing is saved.
 - Agent chat example: A pretend day in agent chat on the same page. Plain JavaScript, no real agents, nothing saved.
 
-## Founding prices, first 3 clients (CAD)
+## Pricing (CAD)
 
-- Assistant Setup: from $750
-- Assistant Plus Website: from $2,950
-- Tune Ups: $200 per month
+- Setup: $300 one time
+- Subscription: $29 per month
+- The first 10 subscribers lock the $29 monthly rate in for good
 
 ## Contact
 
