@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no
+
+Sitemap: https://s4rah.com/sitemap.xml

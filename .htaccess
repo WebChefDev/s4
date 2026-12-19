@@ -1,0 +1,8 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ index.md [T=text/markdown,L]
+</IfModule>
+<IfModule mod_headers.c>
+  Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+</IfModule>

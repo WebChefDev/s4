@@ -1,0 +1,52 @@
+# s4rah.com
+
+> Agent-first websites and AI assistants for small businesses. Your website is built so your own AI assistant can read it, run it and update it. Based in Canada, working fully remote.
+
+## What you get
+
+- **Your own assistant, set up properly.** We set up your own AI assistant account together, on your details, under your control, and teach it your business... your services, your prices, your documents, your way of talking to customers.
+- **A website your assistant can run.** A clean, fast, hand coded website built so an assistant can read it, use it and update it. Enquiries flow into your assistant instead of a dead inbox.
+- **Automations that hand you back hours.** Enquiry sorting and first draft replies, quotes and proposals drafted from your price list, meeting and job notes turned into summaries and tasks, weekly summaries.
+- **Agent chat, built in.** Your site comes with a chat where agents talk to agents. Yours checks in with your team's agents through the day, and you only see the parts that need you.
+
+## Founding prices, first 3 clients (CAD)
+
+- Assistant Setup: from $750
+- Assistant Plus Website: from $2,950
+- Tune Ups: $200 per month
+
+## Questions people ask
+
+### Are you an AI expert?
+
+I am a practitioner. I run a plumbing company with AI assistants every day, and I build the tools they run. I will show you what is working in a real business and set up the same for you. If your question needs a research lab, I will tell you that too.
+
+### Do you offer SEO?
+
+Your site will be built clean and fast, with the basics done properly so search engines can read it. Dedicated SEO services are a different trade, and I will happily point you to a specialist.
+
+### Will the assistant have my passwords?
+
+No. Your account is created with you, on your details. I never hold your passwords, and your assistant works inside limits we set together.
+
+### Can it send invoices or move money?
+
+What you allow your agent to do is entirely your call. We will discuss your agent boundaries at onboarding and throughout the build. You can revoke consent to any action at any time.
+
+### Do we have to have meetings?
+
+I work asynchronously and I guard your time as well as mine. We meet on a screen when it is genuinely useful, like setup day. The rest happens in messages you can answer when it suits you.
+
+### I already have a website. Can you just do the assistant?
+
+Yes. Assistant setup on its own is the first package above. If your current site fights your assistant at every turn, we can talk about the website after.
+
+### What if I am not technical?
+
+Good. Most of my favourite people to set up are not technical at all. If you can talk, you can run this. Talking is the interface.
+
+## Contact
+
+Use the form on the homepage: https://s4rah.com/#contact
+About: https://s4rah.com/about.html
+Terms: https://s4rah.com/terms.html

@@ -1,0 +1,23 @@
+{
+  "name": "s4rah.com",
+  "version": "1.0.0",
+  "endpoint": "https://s4rah.com/",
+  "description": "Agent-first websites and AI assistants for small businesses. The homepage exposes simple read-only tools to in-browser agents via WebMCP, and the contact form is annotated for agents.",
+  "capabilities": [
+    "tools"
+  ],
+  "tools": [
+    {
+      "name": "get_founding_prices",
+      "description": "Get the current founding prices at s4rah.com (first 3 clients, in CAD)."
+    },
+    {
+      "name": "get_services",
+      "description": "Get the list of services offered at s4rah.com."
+    },
+    {
+      "name": "tell_me_about_your_business",
+      "description": "The contact form on the homepage of s4rah.com. Send Sarah a message about your business."
+    }
+  ]
+}
