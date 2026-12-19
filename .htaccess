@@ -4,5 +4,5 @@
   RewriteRule ^$ index.md [T=text/markdown,L]
 </IfModule>
 <IfModule mod_headers.c>
-  Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  Header append Link "</llms.txt>; rel=describedby; type=text/plain"
 </IfModule>
