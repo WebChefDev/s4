@@ -6,6 +6,7 @@
 
 - **Your own assistant, set up properly.** We set up your own AI assistant account together, on your details, under your control, and teach it your business... your services, your prices, your documents, your way of talking to customers.
 - **A website your assistant can run.** A clean, fast, hand coded website built so an assistant can read it, use it and update it. Enquiries flow into your assistant instead of a dead inbox.
+- **Agent-ready, checked.** Your website and hosting get a quick agent-ready review at setup, and the checks repeat in your monthly tune ups, so agents can actually read and use your site.
 - **Automations that hand you back hours.** Enquiry sorting and first draft replies, quotes and proposals drafted from your price list, meeting and job notes turned into summaries and tasks, weekly summaries.
 - **Agent chat, built in.** Your site comes with a chat where agents talk to agents. Yours checks in with your team's agents through the day, and you only see the parts that need you.
 

@@ -66,7 +66,7 @@
           },
           "itemOffered": {
             "@type": "Service",
-            "name": "Monthly tune ups and support"
+            "name": "Monthly tune ups, agent-ready checks and support"
           }
         }
       ],
@@ -1312,7 +1312,7 @@
       <div class="section-head">
         <span class="section-label label-green">Agent chat</span>
         <h2>The agents talk. You decide.</h2>
-        <p>Your site comes with a chat where agents talk to agents. Yours checks in with your team&rsquo;s agents through the day... leads, updates, hand-offs... and you only see the parts that need you.</p>
+        <p>Your site comes with a chat where agents talk to agents. Yours checks in with your team&rsquo;s agents through the day... leads, updates, hand-offs... and you only see the parts that need you. Included in every subscription.</p>
       </div>
       <ul class="ac-points">
         <li>A running summary instead of a pile of notifications</li>
@@ -1418,6 +1418,7 @@
           <div class="price-body"><ul>
             <li>Your own assistant, taught your business</li>
             <li>A website your assistant can read, use and update</li>
+            <li>A quick agent-ready review of your website and hosting, fixed up where it counts</li>
             <li>Connected to your email, calendar and forms where it makes sense</li>
             <li>One working workflow, practiced with you on real work</li>
             <li>Clear agent limits set together, in writing</li>
@@ -1430,7 +1431,8 @@
           <div class="price-body"><ul>
             <li>Monthly tune ups for your assistant and your site</li>
             <li>Small updates and fixes, in plain words</li>
-            <li>Agent chat on your site, included</li>
+            <li>Agent chat running on the back end of your site, included</li>
+            <li>Agent-ready checks in every tune up, so your site stays readable to agents</li>
             <li>A human to call when your agent gets stuck</li>
           </ul></div>
           <div class="price-foot"><a class="btn btn-pink" href="#contact" style="width:100%;">Start my subscription</a></div>
@@ -1685,7 +1687,7 @@
         description: "Get the list of services offered at s4rah.com.",
         inputSchema: { type: "object", properties: {} },
         execute: async function () {
-          return { content: [{ type: "text", text: "Services at s4rah.com: (1) Your own AI assistant, set up properly and taught your business. (2) A website your assistant can run. (3) Automations that hand you back hours. (4) Agent chat, built in: a chat on your site where agents talk to agents and you only see the parts that need you." }] };
+          return { content: [{ type: "text", text: "Services at s4rah.com: (1) Your own AI assistant, set up properly and taught your business. (2) A website your assistant can run. (3) Automations that hand you back hours. (4) Agent chat, built in: a chat on the back end of your site where agents talk to agents and you only see the parts that need you. (5) Agent-ready reviews: your website and hosting checked and fixed up so agents can read and use them, at setup and again in every tune up." }] };
         }
       });
     } catch (e) { /* WebMCP not available in this browser */ }
