@@ -14,7 +14,6 @@
 
 - Setup: $420 one time
 - Subscription: $29 per month
-- The first 10 subscribers lock the $29 monthly rate in for good
 
 ## Questions people ask
 

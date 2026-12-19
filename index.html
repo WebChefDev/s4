@@ -370,7 +370,7 @@
   .step p{ margin:0; font-weight:600; font-size:15.5px; }
 
   /* Pricing */
-  .pricing-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:stretch; }
+  .pricing-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; align-items:stretch; max-width:880px; margin:0 auto; }
   .price-card{ border:3px solid var(--line); background:#fff; display:flex; flex-direction:column; box-shadow:8px 8px 0 var(--line); }
   .price-card.featured{ box-shadow:8px 8px 0 var(--pink); }
   .price-head{ padding:20px; border-bottom:3px solid var(--line); }
@@ -1409,7 +1409,7 @@
       <div class="section-head">
         <span class="section-label label-pink">Pricing</span>
         <h2>Plain numbers, small business friendly</h2>
-        <p>One setup fee to get you running, then one small monthly. The first 10 subscribers lock the monthly rate in for good.</p>
+        <p>One setup fee to get you running, then one small monthly.</p>
       </div>
       <div class="pricing-grid">
         <article class="price-card">
@@ -1437,19 +1437,8 @@
           </ul></div>
           <div class="price-foot"><a class="btn btn-pink" href="#contact" style="width:100%;">Start my subscription</a></div>
         </article>
-        <article class="price-card">
-          <div class="price-head"><h3>Founding subscribers</h3><span class="founding">First 10 <em>• Rate locked</em></span></div>
-          <div class="price">$29 CAD<small>Locked in for good</small></div>
-          <div class="price-body"><ul>
-            <li>The first 10 subscribers keep $29 a month for good</li>
-            <li>Your rate stays $29 for good, even if new subscribers pay more later</li>
-            <li>When the 10 spots are gone, they are gone</li>
-            <li>Cancel any time</li>
-          </ul></div>
-          <div class="price-foot"><a class="btn" href="#contact" style="width:100%;">Claim a spot</a></div>
-        </article>
       </div>
-      <p class="pricing-note">Straight answers, in writing, before any work starts. Prices in Canadian dollars. Every subscription starts with a conversation about your business, and the first 10 subscribers lock the $29 rate in for good.</p>
+      <p class="pricing-note">Straight answers, in writing, before any work starts. Prices in Canadian dollars. Every subscription starts with a conversation about your business.</p>
     </div>
   </section>
 
@@ -1679,7 +1668,7 @@
         description: "Get the current prices at s4rah.com.",
         inputSchema: { type: "object", properties: {} },
         execute: async function () {
-          return { content: [{ type: "text", text: "Prices at s4rah.com, in CAD: setup is $420 one time, then the subscription is $29 per month. The first 10 subscribers lock the $29 rate in for good." }] };
+          return { content: [{ type: "text", text: "Prices at s4rah.com, in CAD: setup is $420 one time, then the subscription is $29 per month." }] };
         }
       });
       navigator.modelContext.registerTool({
