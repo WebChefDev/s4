@@ -15,10 +15,11 @@
 - [Edit Your Prices demo](https://s4rah.com/#live-demo): A practice lodge website you can change by asking. Plain JavaScript, nothing is saved.
 - Agent chat example: A pretend day in agent chat on the same page. Plain JavaScript, no real agents, nothing saved.
 
-## Pricing (CAD)
+## Pricing
 
-- Setup: $420 one time
-- Subscription: $29 per month
+- The build: one time fee
+- Monthly support: monthly fee, cancel any time
+- Fees are quoted per project, in Canadian dollars
 
 ## Contact
 

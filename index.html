@@ -46,11 +46,6 @@
         {
           "@type": "Offer",
           "name": "Setup",
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "price": "420",
-            "priceCurrency": "CAD"
-          },
           "itemOffered": {
             "@type": "Service",
             "name": "Your own assistant and website, set up"
@@ -59,11 +54,6 @@
         {
           "@type": "Offer",
           "name": "Monthly subscription",
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "price": "29",
-            "priceCurrency": "CAD"
-          },
           "itemOffered": {
             "@type": "Service",
             "name": "Monthly tune ups, agent-ready checks and support"
@@ -484,7 +474,7 @@
         <a class="btn btn-pink" href="#contact">Tell me about your business</a>
         <a class="btn" href="#how">See how it works</a>
       </div>
-      <p class="hero-note">Subscription pricing, built for small business: <mark>from $420 CAD</mark></p>
+      <p class="hero-note">Two fees, built for small business: <mark>the build, then monthly support</mark></p>
     </div>
     <div class="hero-panel" aria-label="The cost of a regular website">
       <div class="receipt">
@@ -1409,13 +1399,13 @@
       <div class="emoji-divider" aria-hidden="true">💲</div>
       <div class="section-head">
         <span class="section-label label-pink">Pricing</span>
-        <h2>Plain numbers, small business friendly</h2>
+        <h2>Two fees, small business friendly</h2>
         <p>One setup fee to get you running, then one small monthly.</p>
       </div>
       <div class="pricing-grid">
         <article class="price-card">
           <div class="price-head"><h3>Setup</h3><span class="founding">One time <em>• Start here</em></span></div>
-          <div class="price">$420 CAD<small>One time setup</small></div>
+          <div class="price">The build<small>One time fee</small></div>
           <div class="price-body"><ul>
             <li>Your own assistant, taught your business</li>
             <li>A website your assistant can read, use and update</li>
@@ -1428,7 +1418,7 @@
         </article>
         <article class="price-card featured">
           <div class="price-head"><h3>Subscription</h3><span class="founding">Monthly <em>• Cancel any time</em></span></div>
-          <div class="price">$29 CAD<small>Per month</small></div>
+          <div class="price">Monthly support<small>Monthly fee • Cancel any time</small></div>
           <div class="price-body"><ul>
             <li>Monthly tune ups for your assistant and your site</li>
             <li>Small updates and fixes, in plain words</li>
@@ -1439,7 +1429,7 @@
           <div class="price-foot"><a class="btn btn-pink" href="#contact" style="width:100%;">Start my subscription</a></div>
         </article>
       </div>
-      <p class="pricing-note">Straight answers, in writing, before any work starts. Prices in Canadian dollars. Every subscription starts with a conversation about your business.</p>
+      <p class="pricing-note">Straight answers, in writing, before any work starts. Every subscription starts with a conversation about your business.</p>
     </div>
   </section>
 
@@ -1543,7 +1533,7 @@
           <input type="text" id="f-biz" name="business" placeholder="e.g. Lakeside Lodge, bookings and guest messages">
           <label for="f-need">What are you interested in?</label>
           <select id="f-need" name="need">
-            <option>Subscription, $420 setup then $29 a month</option>
+            <option>The build, then monthly support</option>
             <option>Just curious, tell me more</option>
             <option>Not sure yet, tell me what fits</option>
           </select>
@@ -1669,7 +1659,7 @@
         description: "Get the current prices at s4rah.com.",
         inputSchema: { type: "object", properties: {} },
         execute: async function () {
-          return { content: [{ type: "text", text: "Prices at s4rah.com, in CAD: setup is $420 one time, then the subscription is $29 per month." }] };
+          return { content: [{ type: "text", text: "Two fees at s4rah.com: the build is a one time fee, then monthly support is a monthly fee, cancel any time. Fees are quoted per project, get in touch for yours." }] };
         }
       });
       navigator.modelContext.registerTool({

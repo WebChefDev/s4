@@ -10,10 +10,11 @@
 - **Automations that hand you back hours.** Enquiry sorting and first draft replies, quotes and proposals drafted from your price list, meeting and job notes turned into summaries and tasks, weekly summaries.
 - **Agent chat, built in.** Your site comes with a chat where agents talk to agents. Yours checks in with your team's agents through the day, and you only see the parts that need you.
 
-## Pricing (CAD)
+## Pricing
 
-- Setup: $420 one time
-- Subscription: $29 per month
+- The build: one time fee
+- Monthly support: monthly fee, cancel any time
+- Fees are quoted per project, in Canadian dollars
 
 ## Questions people ask
 
