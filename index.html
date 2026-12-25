@@ -203,7 +203,7 @@
     border:3px solid transparent;
   }
   nav.main a:hover{ border-color:var(--line); background:var(--yellow); }
-  nav.main a.cta{ background:var(--pink); color:#fff; border-color:var(--line); box-shadow:4px 4px 0 var(--line); }
+  nav.main a.cta{ background:var(--pink); color:var(--ink); border-color:var(--line); box-shadow:4px 4px 0 var(--line); }
   nav.main a.cta:hover{ background:var(--pink); transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--line); }
 
   /* Hero */
@@ -244,7 +244,7 @@
   .receipt{
     background:#fff; border:3px solid var(--line); box-shadow:8px 8px 0 var(--line); padding:20px;
   }
-  .receipt h3{ font-size:18px; margin-bottom:12px; }
+  .receipt h2{ font-size:18px; margin-bottom:12px; }
   .receipt ul{ list-style:none; margin:0; padding:0; }
   .receipt li{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:2px dashed #bbb; font-weight:700; font-size:15px; }
   .receipt li:first-child{ border-top:none; }
@@ -420,6 +420,9 @@
   }
   textarea{ min-height:110px; resize:vertical; }
   input:focus, textarea:focus, select:focus{ outline:4px solid var(--yellow); outline-offset:1px; }
+  a:focus-visible, button:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+  .skip-link{ position:absolute; left:16px; top:-60px; z-index:200; background:var(--ink); color:#fff; padding:10px 16px; font-weight:700; text-decoration:none; }
+  .skip-link:focus{ top:12px; outline:3px solid var(--yellow); outline-offset:2px; }
   .form-status{ display:none; margin-top:16px; border:3px solid var(--line); background:var(--yellow); padding:14px 16px; font-weight:800; }
   .form-status.show{ display:block; }
   footer{ border-top:3px solid var(--line); padding:28px 0 36px; }
@@ -447,6 +450,7 @@
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="topbar" id="top">
   <div class="wrap topbar-inner">
@@ -478,7 +482,7 @@
     </div>
     <div class="hero-panel" aria-label="The cost of a regular website">
       <div class="receipt">
-        <h3>The old website bill</h3>
+        <h2>The old website bill</h2>
         <ul>
           <li><span>Design and build</span><span>$$$</span></li>
           <li><span>Hosting, every month</span><span>$$$</span></li>
@@ -501,7 +505,7 @@
   </div>
 </div>
 
-<main>
+<main id="main">
   <!-- Money pit -->
   <section class="pit" id="money-pit">
     <div class="wrap">
