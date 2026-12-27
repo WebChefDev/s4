@@ -10,6 +10,10 @@
 - **Automations that hand you back hours.** Enquiry sorting and first draft replies, quotes and proposals drafted from your price list, meeting and job notes turned into summaries and tasks, weekly summaries.
 - **Agent chat, built in.** Your site comes with a chat where agents talk to agents. Yours checks in with your team's agents through the day, and you only see the parts that need you.
 
+## Free guide
+
+[Agents for Small Business](https://s4rah.com/agents-for-small-business.pdf): a free PDF guide... what agents can actually do, what they should never touch, and how to pick one. Direct download, no email needed.
+
 ## Pricing
 
 - The build: one time fee
