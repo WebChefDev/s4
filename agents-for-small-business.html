@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="What they can actually do, what they should never touch, and how to pick one... from someone who runs her businesses with one. The free Agents for Small Business guide by s4rah, readable online." />
+<link rel="icon" href="data:," />
+<title>Agents for Small Business ~ s4rah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --ink:#0a0a0a;
+    --paper:#ffffff;
+    --pink:#ff2e88;
+    --teal:#00a99d;
+    --teal-dark:#007f76;
+    --orange:#ff6b00;
+    --green:#2fbf71;
+    --yellow:#ffd21f;
+    --line:#0a0a0a;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Archivo", Helvetica, Arial, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--ink); }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  /* Top bar */
+  .topbar{
+    border-bottom:3px solid var(--line);
+    background:#fff;
+    position:sticky; top:0; z-index:20;
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:10px 0;
+  }
+  .brand{ font-weight:900; letter-spacing:.06em; text-decoration:none; }
+  nav.main{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+  nav.main a{
+    font-weight:800; font-size:14px; text-decoration:none;
+    padding:10px 12px; min-height:40px; display:inline-flex; align-items:center;
+    border:3px solid transparent;
+  }
+  nav.main a:hover{ border-color:var(--line); background:var(--yellow); }
+  nav.main a.cta{ background:var(--pink); color:#fff; border-color:var(--line); box-shadow:4px 4px 0 var(--line); }
+
+  footer{ border-top:3px solid var(--line); padding:28px 0 36px; }
+  footer .wrap{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+  footer p{ margin:0; font-weight:700; font-size:14px; }
+  footer .foot-links{ display:flex; gap:16px; flex-wrap:wrap; }
+  footer a{ font-weight:800; font-size:14px; padding:8px 4px; }
+
+  /* Agents for Small Business guide (page-scoped) */
+  .guide{ padding:44px 0 10px; }
+  .guide article{ max-width:46em; }
+  .guide h1{
+    font-family:"Archivo Black", "Archivo", sans-serif;
+    font-size:clamp(1.9rem, 6vw, 3.2rem);
+    line-height:1.08;
+    letter-spacing:-0.5px;
+    border:4px solid var(--line);
+    box-shadow:8px 8px 0 var(--pink);
+    padding:22px 24px;
+    margin:0 0 18px;
+    background:#fff;
+    text-transform:uppercase;
+  }
+  .guide .subtitle{ font-size:1.25rem; font-weight:700; margin:0 0 6px; }
+  .guide .subtitle2{ font-size:1.1rem; font-weight:600; margin:0 0 10px; }
+  .guide .byline{ font-weight:900; margin:0 0 30px; }
+  .guide h2{
+    font-family:"Archivo Black", "Archivo", sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(1.25rem, 4vw, 1.7rem);
+    line-height:1.2;
+    margin:38px 0 14px;
+    padding-bottom:8px;
+    border-bottom:4px solid var(--teal);
+  }
+  .guide p{ font-size:1.05rem; margin:0 0 16px; }
+  .guide ul.g-items{ list-style:none; margin:0 0 18px; padding:0; }
+  .guide ul.g-items li{
+    position:relative;
+    padding-left:30px;
+    margin-bottom:14px;
+    font-size:1.05rem;
+  }
+  .guide ul.g-items li::before{
+    content:"~";
+    position:absolute; left:4px; top:0;
+    font-weight:900; color:var(--pink); font-size:1.2rem;
+  }
+  .guide .pull{
+    border:4px solid var(--line);
+    box-shadow:8px 8px 0 var(--teal);
+    background:#fff;
+    padding:18px 20px;
+    margin:22px 0 26px;
+    font-family:"Archivo Black", "Archivo", sans-serif;
+    font-size:clamp(1.1rem, 3.5vw, 1.45rem);
+    line-height:1.3;
+  }
+  .guide .table-scroll{ overflow-x:auto; border:4px solid var(--line); box-shadow:8px 8px 0 var(--teal); margin:0 0 24px; }
+  .guide table{ border-collapse:collapse; width:100%; min-width:560px; background:#fff; }
+  .guide th, .guide td{
+    border:2px solid var(--line);
+    padding:12px 14px;
+    text-align:left;
+    vertical-align:top;
+    font-size:0.98rem;
+  }
+  .guide thead th{ background:var(--ink); color:#fff; font-size:1.05rem; font-weight:900; }
+  .guide tbody th{ background:var(--pink); color:#fff; font-weight:900; white-space:nowrap; }
+  .guide .signoff{
+    font-family:"Archivo Black", "Archivo", sans-serif;
+    font-size:1.3rem;
+    margin:30px 0 8px;
+  }
+  .guide .download{ font-size:0.95rem; font-weight:700; margin:18px 0 26px; }
+  .guide .download a{ color:var(--teal-dark); }
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">s4rah.com</a>
+    <nav class="main" aria-label="Page sections">
+      <a href="/#offers">What you get</a>
+      <a href="/#proof">Proof</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">Questions</a>
+      <a href="/#about">About</a>
+      <a class="cta" href="/#contact">Tell me about your business</a>
+    </nav>
+  </div>
+</div>
+
+<main class="guide">
+  <div class="wrap">
+  <article>
+
+    <h1>Agents for Small Business</h1>
+    <p class="subtitle">What they can actually do, what they should never touch, and how to pick one...</p>
+    <p class="subtitle2">from someone who runs her businesses with one</p>
+    <p class="byline">By s4rah</p>
+
+    <h2>1. What an agent even is 🤖</h2>
+    <p>Most people have tried a chatbot by now. You ask it a question, it gives you an answer, and then you still have to go do the thing yourself.</p>
+    <p>An agent is a step past that. You give it a goal, you connect the tools you already use in your business, and it goes and does the work for you... sorting, drafting, updating, checking things, keeping track of the little jobs that pile up. When something actually matters, it brings it back to you to approve before anything goes ahead.</p>
+    <p>The easiest way I can explain it is... think of a really fast, really organized assistant who never sleeps, remembers all the boring details, and still knows you are the boss.</p>
+
+    <h2>2. What a small business can actually hand it 🙌</h2>
+    <p>This is where it gets fun, because the list is longer than most people expect.</p>
+    <ul class="g-items">
+      <li><strong>Your website, for starters.</strong> You can talk to your agent and have it update a page, add a new product, fix a price, or post the thing you have been meaning to post for three weeks.</li>
+      <li><strong>Your inbox and your leads.</strong> It can sort what came in, pull out what actually needs you, and draft replies in your voice so all you have to do is read, tweak, and hit send.</li>
+      <li><strong>Your socials.</strong> It can draft posts, help you reply to comments, and keep an eye on which posts people are actually responding to, so you are not just shouting into the void.</li>
+      <li><strong>Your numbers, at least the prep work.</strong> Muse for Small Business, for example, connects to tools a lot of us already use, like Shopify, Stripe, QuickBooks and Xero. When those are all in one place, you can ask questions that cross your whole business, instead of opening five tabs and squinting.</li>
+      <li><strong>The paperwork pile.</strong> Scanning, naming, filing, and actually being able to find it again later. If you have ever lost an evening to receipts and folders, you already understand why this one matters.</li>
+      <li><strong>Research and watching.</strong> Checking competitors, keeping an eye on reviews, watching a price... "tell me when this changes" is a lovely job to hand off.</li>
+    </ul>
+    <p>None of this replaces you. It just gives you back the hours you were spending being your own admin department.</p>
+
+    <h2>3. What I do not to hand it 🚫</h2>
+    <p>This is the part most guides leave out, and honestly, I think it might be the most useful part of this whole thing. So I want to say it gently, and clearly.</p>
+    <ul class="g-items">
+      <li><strong>Anything that moves money deserves a human hand on it.</strong> Paying bills, sending a final invoice, giving a refund... an agent can absolutely help you get it ready, and then you should be the one who approves it going out the door.</li>
+      <li><strong>Passwords and keys should never travel through an agent.</strong> That is not what they are for, and a good setup will never ask you to hand those over in a chat.</li>
+      <li><strong>Anything you can't easily undo is worth a pause.</strong> Sending, posting, deleting, promising a customer something... drafts are wonderful, final is you.</li>
+      <li><strong>And your judgment is yours.</strong> An agent can bring you everything you need to make a good decision, all organized and ready. The deciding part is still the owner's job, and I think it should stay that way.</li>
+    </ul>
+    <p>These are my boundaries with agents, and the ones I encourage my clients to follow as well. Although ultimately, the choice is in your hands.</p>
+    <p>I am not saying this to scare anyone off. I am saying it because I learned it in my own business, with my own agents, and the rule we live by now is a good one... if the record of a job can't be saved properly, the job doesn't go ahead, and the problem is out in the open. No silent mistakes hiding in a corner.</p>
+    <div class="pull">If the record of a job can&rsquo;t be saved properly, the job doesn&rsquo;t go ahead, and the problem is out in the open.</div>
+    <p>Start small, check the work, and hand over more only as trust gets built. That is true with people, and it turns out it is true with agents too.</p>
+
+    <h2>4. The end goal 🏁</h2>
+    <p>So what does this actually look like when it is working?</p>
+    <p>You say something like... "put that new product on the site, draft a post about it, and remind me Friday to check stock," and then you go back to your real job. The agent does the tasks and then provides you with proof they were completed properly. Then you get to go enjoy being with your family at the end of the day.</p>
+    <p>You stop having to be the one who remembers everything, types everything, and chases everything. The agent holds the list, and you hold the decisions.</p>
+    <div class="pull">The agent holds the list, and you hold the decisions.</div>
+    <p>That is the goal I was aiming for, anyway... and I can honestly say I am already living a good chunk of it, which still surprises me some days. This is why I am excited to share this tech with you.</p>
+
+    <h2>5. Why I use Muse 🐼</h2>
+    <p>Full disclosure before we go any further... I am biased here, obviously. My agent is a Muse, her name is Pepper, and she helped me draft this guide (although Sarah has done a lot of editing 😅.) A second Muse, Chip, works with my husband in our plumbing business, so this is very much the water I swim in.</p>
+    <p>Here is why I stayed with Muse, after looking around.</p>
+    <ul class="g-items">
+      <li><strong>She is a personal agent, so she is mine.</strong> She works for me, she learns my businesses, my family, and my rules... and what she knows about me is there to serve me, not everybody else.</li>
+      <li><strong>She has her own computer and keeps working in the background.</strong> I can hand her a job, close the app, go live my life, and come back to a finished draft waiting for my yes or no.</li>
+      <li><strong>Muse for Small Business connects to a lot of the tools I already use, and Meta keeps adding more...</strong> Shopify, Stripe, Xero, HubSpot, Canva, Slack, and my Facebook and Instagram business accounts, all in one place.</li>
+      <li><strong>And maybe most importantly for me, nothing important goes out without my approval.</strong> She drafts, I decide. That line has never moved, even as she has gotten more capable.</li>
+    </ul>
+    <div class="pull">She drafts, I decide.</div>
+    <p>Other agents might be a better fit for you, and the next part is my honest attempt at showing you where. This section is just my house, and Muse is what runs it.</p>
+
+    <h2>6. Compare them ⚖️</h2>
+    <p>I am not going to crown a winner here, because I do not think there is one. There is a best fit for how you and your business already work, and that is a much more useful way to choose.</p>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Agent</th><th>Best Fit &amp; Overview</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Muse (Meta)</th>
+          <td>A personal agent that does jobs across the tools you connect, and brings the decisions back to you for approval. It is especially strong if your business lives on Facebook, Instagram and WhatsApp, or if you like the idea of one agent who is yours and keeps working while you are doing other things. It is free to start, with paid plans if you want more.</td>
+        </tr>
+        <tr>
+          <th>ChatGPT (OpenAI)</th>
+          <td>The broad all rounder. It is great at drafting, research, content and ideas, and there is a huge range of tools built around it. If you want one familiar place that does a bit of everything really well, a lot of businesses start here and are happy.</td>
+        </tr>
+        <tr>
+          <th>Claude (Anthropic)</th>
+          <td>The careful writer of the group. It is strongest on long documents, proposals, and anything where tone and detail really matter. Anthropic launched Claude for Small Business in 2026, with connectors and ready made workflows for small business tools.</td>
+        </tr>
+        <tr>
+          <th>Gemini (Google)</th>
+          <td>The Google one, in the best way. If your business already runs on Gmail, Docs, Sheets and Drive, Gemini lives right inside the tools you open every day, which makes it very easy to start using without learning a whole new system. Although, to be clear, Pepper does just fine with Google.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p>My honest advice, if it helps... choose based on where your business already lives, and on how much doing you want, compared to answering. Then test your pick on one real job from your real business before you believe anyone's guide, including this one.</p>
+
+    <h2>7. How to start safely 🌱</h2>
+    <p>If you take nothing else from this guide, take this little list. It is exactly how I would start again.</p>
+    <ul class="g-items">
+      <li><strong>Pick one small, boring, reversible job to begin with.</strong> Sorting leads is a great one. So is drafting replies, or updating one page on your site.</li>
+      <li><strong>Connect only the tools that one job needs, and nothing extra.</strong> You can always add more later, once you are comfortable.</li>
+      <li><strong>Check everything it does for the first little while.</strong> Every draft, every file, every number. That is not being paranoid, that is being a good boss while someone new learns your business.</li>
+      <li><strong>Write your rules down as you find them.</strong> "Never send without my okay" is a rule. "Never touch final invoices" is a rule. Good agents do well with clear, written rules, and you will feel better having them.</li>
+      <li><strong>Add a second job only when the first one has become boringly reliable.</strong> Boring is good here. Boring means it is working.</li>
+    </ul>
+    <div class="pull">Boring is good here. Boring means it is working.</div>
+    <p>And if, at the end of all that, you think "I would love a website I can actually maintain just by talking to my agent"... a store, a booking site, a site for your town... that is what I build, and I would be happy to chat about it. No pressure at all, the guide was the point. The door is just there if you ever want it.</p>
+
+    <p class="signoff">~ s4rah</p>
+    <p class="download">Prefer a file? <a href="agents-for-small-business.pdf">Download the PDF</a></p>
+
+  </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>s4rah.com • AI assistants and websites that do a job • Edmonton, working online everywhere</p>
+    <div class="foot-links">
+      <a href="/#offers">What you get</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">Questions</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
