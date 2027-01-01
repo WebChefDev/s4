@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Free tools and references for running a business with an AI assistant: the Agents for Small Business guide and a side-by-side comparison of what the big chatbots' terms actually say." />
+<link rel="icon" href="data:," />
+<title>Tools ~ s4rah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --ink:#0a0a0a;
+    --paper:#ffffff;
+    --pink:#ff2e88;
+    --teal:#00a99d;
+    --teal-dark:#007f76;
+    --orange:#ff6b00;
+    --green:#2fbf71;
+    --yellow:#ffd21f;
+    --line:#0a0a0a;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Archivo", Helvetica, Arial, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--ink); }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  /* Top bar */
+  .topbar{
+    border-bottom:3px solid var(--line);
+    background:#fff;
+    position:sticky; top:0; z-index:20;
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:10px 0;
+  }
+  .brand{ font-weight:900; letter-spacing:.06em; text-decoration:none; }
+  nav.main{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+  nav.main a{
+    font-weight:800; font-size:14px; text-decoration:none;
+    padding:10px 12px; min-height:40px; display:inline-flex; align-items:center;
+    border:3px solid transparent;
+  }
+  nav.main a:hover{ border-color:var(--line); background:var(--yellow); }
+  nav.main a.cta{ background:var(--pink); color:#fff; border-color:var(--line); box-shadow:4px 4px 0 var(--line); }
+
+  footer{ border-top:3px solid var(--line); padding:28px 0 36px; }
+  footer .wrap{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+  footer p{ margin:0; font-weight:700; font-size:14px; }
+  footer .foot-links{ display:flex; gap:16px; flex-wrap:wrap; }
+  footer a{ font-weight:800; font-size:14px; padding:8px 4px; }
+
+  /* Tools hub (page-scoped) */
+  .tools{ padding:44px 0 10px; }
+  .tools h1{
+    font-family:"Archivo Black", "Archivo", sans-serif;
+    font-size:clamp(1.7rem, 5vw, 2.8rem);
+    line-height:1.1;
+    letter-spacing:-0.5px;
+    border:4px solid var(--line);
+    box-shadow:8px 8px 0 var(--pink);
+    padding:20px 22px;
+    margin:0 0 18px;
+    background:#fff;
+  }
+  .tools .intro{
+    font-size:1.1rem;
+    font-weight:600;
+    margin:0 0 22px;
+    max-width:46em;
+  }
+  .tools .list{ margin-bottom:34px; }
+  .tools .card{
+    border:3px solid var(--line);
+    border-left:10px solid var(--pink);
+    padding:18px 20px;
+    margin-bottom:16px;
+    background:#fff;
+  }
+  .tools .card.teal{ border-left-color:var(--teal); }
+  .tools .card h2{
+    font-family:"Archivo Black", "Archivo", sans-serif;
+    font-size:1.3rem;
+    line-height:1.2;
+    margin:0 0 6px;
+  }
+  .tools .card h2 a{ text-decoration:none; }
+  .tools .card h2 a:hover{ text-decoration:underline; }
+  .tools .card p{ font-size:1rem; margin:0 0 10px; }
+  .tools .card .go{ font-weight:800; }
+
+  @media (max-width:900px){
+    nav.main a{ padding:8px 8px; font-size:13px; }
+    .topbar-inner{ align-items:flex-start; flex-direction:column; }
+    nav.main{ justify-content:flex-start; }
+    .tools{ padding:32px 0 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">s4rah.com</a>
+    <nav class="main" aria-label="Page sections">
+      <a href="/#offers">What you get</a>
+      <a href="/#proof">Proof</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">Questions</a>
+      <a href="/#about">About</a>
+      <a href="/tools.html">Tools</a>
+      <a class="cta" href="/#contact">Tell me about your business</a>
+    </nav>
+  </div>
+</div>
+
+<main class="tools">
+  <div class="wrap">
+
+  <h1>Tools</h1>
+
+  <p class="intro">Free tools and references for running a business with an AI assistant.</p>
+
+  <div class="list">
+    <div class="card">
+      <h2><a href="/agents-for-small-business.html">Agents for Small Business</a></h2>
+      <p>What they can actually do, what they should never touch, and how to pick one... from someone who runs her businesses with one.</p>
+      <a class="go" href="/agents-for-small-business.html">Read the guide</a>
+    </div>
+
+    <div class="card teal">
+      <h2><a href="/ai-terms.html">AI Terms, Side by Side: What You Actually Agree To</a></h2>
+      <p>Six chatbots' terms compared side by side, clause by clause, plus what each one means for you.</p>
+      <a class="go" href="/ai-terms.html">Read the comparison</a>
+    </div>
+  </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>s4rah.com • AI assistants and websites that do a job • Edmonton, working online everywhere</p>
+    <div class="foot-links">
+      <a href="/#offers">What you get</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">Questions</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
